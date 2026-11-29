@@ -103,11 +103,11 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
   [[params.links]]
     title = "achievements"                # plain-text lines: grey label + white value
     [[params.links.items]]
-      name = "cptc"
+      name = "CPTC"
       text = "2026 team"
     [[params.links.items]]
-      name = "tryhackme"
-      text = "top 1k global"
+      name = "TryHackMe"
+      text = "Top 1K globally"
 
   [[params.links]]
     title = "reach me"
