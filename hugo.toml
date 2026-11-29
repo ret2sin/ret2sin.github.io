@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
 
 [params]
   description = "sin's blog contains vulnerability research notes, crackmes, and CTF writeups."  # search-engine blurb
-  summary = "My personal corner of the internet."   # grey line under the brand
+  summary = "\"I won't get satisfied until I'm the best in the world.\""   # grey line under the brand
   footerText = ""                         # footer line (empty + empty creditsLabel = no footer at all)
   creditsLabel = ""                       # footer link text (empty string hides the link)
   creditsURL = "/LICENSES.txt"            # where the footer link points
@@ -85,6 +85,9 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     [[params.links.items]]
       name = "discord"
       text = "@unsulk"                    # no url = shown as plain text instead of a link
+    [[params.links.items]]
+      name = "x / twitter"
+      url = "https://x.com/ret2sin"
 
 # ---- top navigation (home/ posts/ crackmes/ ...) ----------------------------
 # Delete a block to remove a tab; `weight` sets the order.
