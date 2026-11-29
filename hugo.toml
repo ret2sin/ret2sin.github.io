@@ -84,7 +84,7 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     title = "reach me"
     [[params.links.items]]
       name = "discord"
-      text = "@unsulk"                    # no url = shown as plain text instead of a link
+      text = "@ret2sin"                   # no url = shown as plain text instead of a link
     [[params.links.items]]
       name = "x / twitter"
       url = "https://x.com/ret2sin"
