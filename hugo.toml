@@ -18,6 +18,9 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     "I wanted to win...",
     "Bet on luck.",
     "I just need to keep working until you can't tell the difference between me and a genius.",
+    "Nothing pisses me off in this world more than mediocrity.",
+    "Stop letting others tell you how to live your life.",
+    "Become obsessed and stop listening to anyone else.",
   ]
   footerText = ""                         # footer line (empty + empty creditsLabel = no footer at all)
   creditsLabel = ""                       # footer link text (empty string hides the link)
