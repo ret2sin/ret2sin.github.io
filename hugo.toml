@@ -70,6 +70,14 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     id = "rose"
     name = "rose"
     file = "/models/rose.glb"
+  [[params.models]]
+    id = "coin"
+    name = "sin coin"
+    file = "/models/sin-coin.glb"
+  [[params.models]]
+    id = "d20"
+    name = "d20 die"
+    file = "/models/d20.glb"
 
   # ---- link boxes (left column on desktop, under options on mobile) --------
   # Each [[params.links]] block is one group; add/remove/reorder freely.
