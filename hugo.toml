@@ -34,10 +34,10 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
   # them into data/guestbook.yaml. See README → "Guestbook & comments".
   [params.guestbook]
     enable = true                         # false hides the whole guestbook window
-    formAction = ""                       # e.g. "https://docs.google.com/forms/d/e/XXXX/formResponse"
-    nicknameField = "entry.0000000001"    # Google Form field id for "nickname"
-    websiteField = "entry.0000000002"     # field id for "website"
-    commentField = "entry.0000000003"     # field id for "comment"
+    formAction = "https://docs.google.com/forms/d/e/1FAIpQLSeUneRPZGKASlOrlW_cdlsi2-7L5tBvx0-6n9vQO5IYd6ZSoA/formResponse"   # Google Form submit endpoint
+    nicknameField = "entry.1677354223"    # Google Form field id for "nickname"
+    websiteField = "entry.791571547"      # field id for "website"
+    commentField = "entry.281835194"      # field id for "comment"
     reviewMessage = "Your comment is under review. Check back later."   # popup after sending
     rejectedMessage = "Your comment is not under review"                # popup for blocked spam
     notConnectedMessage = "The guestbook isn't connected yet. Check back soon."  # popup while formAction is empty
