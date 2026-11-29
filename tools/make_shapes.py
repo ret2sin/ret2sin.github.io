@@ -135,9 +135,9 @@ for i0, i1, i2 in cap:
     inset.append(([*a, T + .025], [*b, T + .025], [*c, T + .025]))
     inset.append(([*a, -T - .025], [*c, -T - .025], [*b, -T - .025]))
 g = GLB()
-g.mesh(tris_side, g.mat("#2f4a63", .3, .5))
-g.mesh(tris_face, g.mat("#4b7397", .25, .45))
-g.mesh(inset, g.mat("#6f9cc4", .2, .4))
+g.mesh(tris_side, g.mat("#1a1a1a", .3, .5))
+g.mesh(tris_face, g.mat("#5c0f12", .25, .45))
+g.mesh(inset, g.mat("#b80f1a", .2, .4))
 g.save(OUT / "puzzle.glb")
 
 # ------------------------------------------------------------ rose
@@ -160,13 +160,13 @@ def petal(center_ang, height, radius, width, lift, cup, curl, seg_u=6, seg_v=5):
             tris += [(a, c, b), (a, d, c)]
     return two_sided(tris)
 
-bloom = {"#1f5fc4": [], "#4d9dff": [], "#9fd4ff": []}
+bloom = {"#8f161b": [], "#d81f2a": [], "#ff6b6b": []}
 layers = [  # (count, height, radius, width, lift, cup, curl, colour, phase)
-    (3, .50, .14, 2.3, .45, .06, .00, "#9fd4ff", 0.0),
-    (4, .56, .26, 2.0, .36, .10, .03, "#9fd4ff", .7),
-    (5, .60, .40, 1.75, .26, .14, .07, "#4d9dff", .2),
-    (6, .58, .56, 1.5, .16, .18, .14, "#4d9dff", .9),
-    (7, .50, .72, 1.3, .06, .20, .22, "#1f5fc4", .4),
+    (3, .50, .14, 2.3, .45, .06, .00, "#ff6b6b", 0.0),
+    (4, .56, .26, 2.0, .36, .10, .03, "#ff6b6b", .7),
+    (5, .60, .40, 1.75, .26, .14, .07, "#d81f2a", .2),
+    (6, .58, .56, 1.5, .16, .18, .14, "#d81f2a", .9),
+    (7, .50, .72, 1.3, .06, .20, .22, "#8f161b", .4),
 ]
 for n, h, r, w, lift, cup, curl, col, ph in layers:
     for k in range(n):
@@ -177,7 +177,7 @@ for k in range(8):
     a0, a1 = 2 * math.pi * k / 8, 2 * math.pi * (k + 1) / 8
     base = lambda a: np.array([.12 * math.cos(a), .42, .12 * math.sin(a)])
     bud.append((base(a0), np.array([0, .9, 0]), base(a1)))
-bloom["#9fd4ff"] += bud
+bloom["#ff6b6b"] += bud
 # stem
 stem = []
 def ring(y, rad, xoff): return [np.array([xoff + rad * math.cos(2 * math.pi * k / 7), y, rad * math.sin(2 * math.pi * k / 7)]) for k in range(7)]
@@ -210,7 +210,7 @@ for y, side, rot in ((-.5, 1, .3),):
     leaves = leaves
 g = GLB()
 for col, tris in bloom.items(): g.mesh(tris, g.mat(col, .05, .45))
-g.mesh(stem, g.mat("#1b3a63", .05, .7))
-g.mesh(two_sided(leaves), g.mat("#24508a", .05, .6))
+g.mesh(stem, g.mat("#1c1c1c", .05, .7))
+g.mesh(two_sided(leaves), g.mat("#2a2a2a", .05, .6))
 g.save(OUT / "rose.glb")
 print("ok", (OUT / "puzzle.glb").stat().st_size, (OUT / "rose.glb").stat().st_size)
