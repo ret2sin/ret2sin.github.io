@@ -6,7 +6,11 @@
     <ul class="links-list">
       {{- range .items }}
       <li class="links-entry">
+        {{- if .url }}
         <a class="links-item" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+        {{- else }}
+        <span class="links-item links-text">{{ .name }}{{ with .text }} <span class="links-text-value">{{ . }}</span>{{ end }}</span>
+        {{- end }}
       </li>
       {{- end }}
     </ul>
