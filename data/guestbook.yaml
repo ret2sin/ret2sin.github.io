@@ -1,5 +1,8 @@
 # Approved guestbook entries, NEWEST FIRST. Copy new ones in from your Google Form's responses.
 # website is optional — when set, the name becomes a link.
+- name: "cc00ffee"
+  website: "https://cc00ffee.dev"
+  comment: "swag"
 - name: "sin"
   website: ""
   comment: "first! sign the guestbook below"
