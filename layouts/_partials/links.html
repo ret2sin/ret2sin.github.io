@@ -16,11 +16,12 @@
     </ul>
     {{- if and .showModel site.Params.models }}
     {{- $options := slice }}
+    {{- $v := printf "?v=%d" now.Unix }}{{/* new URL every deploy so browsers never show a stale model */}}
     {{- range site.Params.models }}
-      {{- $options = $options | append (dict "id" .id "model" (.file | relURL) "name" .name) }}
+      {{- $options = $options | append (dict "id" .id "model" (printf "%s%s" (.file | relURL) $v) "name" .name) }}
     {{- end }}
     {{- $first := index site.Params.models 0 }}
-    <figure class="links-model" data-links-model data-model-state="loading" data-renderer-url="{{ "wasm/model-renderer/model-view.js" | relURL }}" data-model-options="{{ $options | jsonify }}" data-model-id="{{ $first.id }}" data-model-url="{{ $first.file | relURL }}" data-model-name="{{ $first.name }}" data-model-ps1="{{ if eq site.Params.modelPS1Look false }}false{{ else }}true{{ end }}"></figure>
+    <figure class="links-model" data-links-model data-model-state="loading" data-renderer-url="{{ "wasm/model-renderer/model-view.js" | relURL }}" data-model-options="{{ $options | jsonify }}" data-model-id="{{ $first.id }}" data-model-url="{{ $first.file | relURL }}{{ $v }}" data-model-name="{{ $first.name }}" data-model-ps1="{{ if eq site.Params.modelPS1Look false }}false{{ else }}true{{ end }}"></figure>
     {{- end }}
   </section>
   {{- end }}
