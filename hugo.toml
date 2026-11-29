@@ -87,6 +87,9 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     [[params.links.items]]
       name = "github"
       url = "https://github.com/ret2sin"
+    [[params.links.items]]
+      name = "linkedin"
+      url = "https://www.linkedin.com/in/egor-karpovich1337/"
 
   [[params.links]]
     title = "hacking"
