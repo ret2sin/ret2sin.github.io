@@ -1,0 +1,146 @@
+# ============================================================================
+#  SITE CONFIG — almost everything you'd want to change lives in this file.
+#  Posts live in content/posts/*.md, guestbook/comments/crackmes in data/*.yaml.
+#  Run `hugo server` and every save here reloads the browser instantly.
+# ============================================================================
+
+baseURL = "https://ret2sin.dev/"          # your real address, e.g. "https://sin.dev/" (must be served from the domain root)
+locale = "en-us"                          # <html lang="..."> value
+title = "sin's blog"                      # top-left brand + browser tab title
+enableRobotsTXT = true                    # generates /robots.txt
+disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the original has none)
+
+[params]
+  description = "sin's blog contains vulnerability research notes, crackmes, and CTF writeups."  # search-engine blurb
+  summary = "My personal corner of the internet."   # grey line under the brand
+  footerText = "Copying is an act of love, feel free to copy."  # footer line
+  creditsLabel = "Credits"                # footer link text (empty string hides the link)
+  creditsURL = "/LICENSES.txt"            # where the footer link points
+  homePostsHeading = "posts"              # heading above the post list on the home page
+  homePostLimit = 0                       # 0 = show every post on home, or e.g. 10 for the 10 newest
+
+
+  # ---- guestbook (home page, right column) ----------------------------------
+  # Visitors' messages go to YOUR Google Form; you approve them by copying
+  # them into data/guestbook.yaml. See README → "Guestbook & comments".
+  [params.guestbook]
+    enable = true                         # false hides the whole guestbook window
+    formAction = ""                       # e.g. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+    nicknameField = "entry.0000000001"    # Google Form field id for "nickname"
+    websiteField = "entry.0000000002"     # field id for "website"
+    commentField = "entry.0000000003"     # field id for "comment"
+    reviewMessage = "Your comment is under review. Check back later."   # popup after sending
+    rejectedMessage = "Your comment is not under review"                # popup for blocked spam
+    notConnectedMessage = "The guestbook isn't connected yet. Check back soon."  # popup while formAction is empty
+
+  # ---- "Thoughts?" comment box under posts ----------------------------------
+  [params.comments]
+    enable = true                         # false removes comment boxes everywhere (or set `comments: false` in one post)
+    title = "Thoughts?"                   # window title bar text
+    formAction = ""                       # same idea as the guestbook — can be a second Google Form
+    nicknameField = "entry.0000000011"    # field id for "nickname"
+    websiteField = "entry.0000000012"     # field id for "website"
+    commentField = "entry.0000000013"     # field id for "comment"
+    pageField = "entry.0000000014"        # field id that receives the post path (e.g. /posts/hello-world)
+    idField = "entry.0000000015"          # field id that receives a generated comment id
+    replyToField = "entry.0000000016"     # field id that receives the id being replied to
+    reviewMessage = "Your comment is under review. Thanks!"   # popup after sending
+    rejectedMessage = "Your comment is not under review"      # popup for blocked spam
+    notConnectedMessage = "Comments aren't connected yet. Check back soon."  # popup while formAction is empty
+
+  # ---- spinning 3D model in the "personal" links box ------------------------
+  # Make one from your own logo:  python3 tools/make_logo_model.py my-logo.png
+  # (see README → "Spinning logos"). With several blocks below, one is picked
+  # at random on every page load; keep a single block to always show the same one.
+  modelPS1Look = true                     # true = retro PS1 wobble/pixels, false = clean render
+  [[params.models]]
+    id = "coin"                           # any unique short id
+    name = "sin coin"                     # screen-reader label
+    file = "/models/sin-coin.glb"         # path under static/
+  [[params.models]]
+    id = "d20"
+    name = "d20 die"
+    file = "/models/d20.glb"
+
+  # ---- link boxes (left column on desktop, under options on mobile) --------
+  # Each [[params.links]] block is one group; add/remove/reorder freely.
+  [[params.links]]
+    title = "personal"                    # group heading
+    showModel = true                      # put the 3D model next to this group (use on one group only)
+    [[params.links.items]]
+      name = "github"
+      url = "https://github.com/your-username"
+    [[params.links.items]]
+      name = "tryhackme"
+      url = "https://tryhackme.com/p/your-username"
+
+  [[params.links]]
+    title = "hacking"
+    [[params.links.items]]
+      name = "shellphish"
+      url = "https://shellphish.net/"
+    [[params.links.items]]
+      name = "ctf-academy"
+      url = "https://ctf.asu.edu/education/ace-ctf-academy/"
+    [[params.links.items]]
+      name = "pwn.college"
+      url = "https://pwn.college"
+    [[params.links.items]]
+      name = "zolutal"
+      url = "https://blog.zolutal.io/"
+    [[params.links.items]]
+      name = "deut-erium"
+      url = "https://deut-erium.github.io/"
+
+  [[params.links]]
+    title = "programming"
+    [[params.links.items]]
+      name = "brightprogrammer.in"
+      url = "https://brightprogrammer.in"
+
+# ---- top navigation (home/ posts/ crackmes/ ...) ----------------------------
+# Delete a block to remove a tab; `weight` sets the order.
+[menus]
+  [[menus.main]]
+    name = "home"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "posts"
+    url = "/posts/"
+    weight = 2
+  [[menus.main]]
+    name = "crackmes"
+    url = "/crackmes/"
+    weight = 3
+  [[menus.main]]
+    name = "games"
+    url = "/games/"
+    weight = 4
+  [[menus.main]]
+    name = "cves"
+    url = "/cves/"
+    weight = 5
+
+# ---- rendering settings (leave these alone unless you know why) ------------
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true                         # allow raw HTML (<br>, <div>) inside posts
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false   # lets images become the "window" frames
+  [markup.highlight]
+    codeFences = true                     # ```c fenced blocks get highlighted
+    lineNos = true                        # line numbers in code blocks
+    lineNumbersInTable = false            # numbers inline (what the stylesheet expects)
+    noClasses = false                     # colors come from static/css/chroma-*.css
+    guessSyntax = false                   # unlabeled blocks stay plain text
+
+[minify]
+  minifyOutput = false                    # keep generated HTML readable
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+
+[module.hugoVersion]
+  min = "0.158.0"                         # older Hugo versions can't build this template

@@ -1,0 +1,8 @@
+{{- /* ![window title](/img/pic.png) on its own line → framed image window. Inline images stay plain. */ -}}
+{{- $src := .Destination | safeURL }}
+{{- if hasPrefix .Destination "/" }}{{ $src = .Destination | relURL }}{{ end }}
+{{- if .IsBlock -}}
+{{ partial "image-window.html" (dict "src" $src "title" (.Title | default .PlainText) "alt" .PlainText) }}
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} decoding="async">
+{{- end -}}

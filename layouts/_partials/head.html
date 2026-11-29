@@ -1,0 +1,49 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="theme-color" content="#050505">
+<script>
+  (() => {
+    const themeStorageKey = "reflector-theme";
+    const soundStorageKey = "reflector-sound";
+    const root = document.documentElement;
+    let theme = "dark";                       // default: dark
+    let sound = "off";
+
+    try {
+      const storedTheme = localStorage.getItem(themeStorageKey);
+      if (storedTheme === "light" || storedTheme === "dark") {
+        theme = storedTheme;
+      }
+
+      const storedSound = localStorage.getItem(soundStorageKey);
+      if (storedSound === "on" || storedSound === "off") {
+        sound = storedSound;
+      }
+    } catch (error) {}
+
+    root.dataset.theme = theme;
+    root.dataset.sound = sound;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#050505" : "#ececec");
+    }
+  })();
+</script>
+<link rel="icon" href="{{ "img/favicon.ico" | relURL }}">
+<link rel="preload" href="{{ "fonts/ibm-plex-mono/IBMPlexMono-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $fonts := resources.Get "css/fonts.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $fonts.RelPermalink }}" integrity="{{ $fonts.Data.Integrity }}" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ "css/chroma-light.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/chroma-dark.css" | relURL }}">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+{{- $js := resources.Get "js/main.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+{{- if .IsHome }}
+{{ hugo.Generator }}
+{{- end }}

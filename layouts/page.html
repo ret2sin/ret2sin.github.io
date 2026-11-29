@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <article class="document">
+    <header class="document-header">
+      <h1>{{ .Title }}</h1>
+      {{- if not (eq .Params.showMeta false) }}
+      <div class="meta-line">
+        <time class="page-meta-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="page-meta-reading-time">{{ .Params.readingTime | default .ReadingTime }} min read</span>
+      </div>
+      {{- end }}
+    </header>
+    <div class="document-body">
+      {{ block "body" . }}{{ .Content }}{{ end }}
+    </div>
+    <footer class="document-footer">
+    </footer>
+  </article>
+
+  {{- if and site.Params.comments.enable (ne .Params.comments false) }}
+  {{ partial "comments.html" . }}
+  {{- end }}
+
+  {{- if eq .Section "posts" }}
+  {{ partial "document-nav.html" . }}
+  {{- end }}
+{{ end }}

@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="header-panel">
+    <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <p class="header-summary">{{ site.Params.summary }}</p>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>[menu]</button>
+    <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
+      <ul class="nav-list">
+        {{- $current := .RelPermalink }}
+        {{- range site.Menus.main }}
+        <li>
+          <a class="nav-link{{ if eq (.URL | relURL) $current }} is-active{{ end }}" href="{{ .URL | relURL }}">{{ .Name }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

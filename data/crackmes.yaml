@@ -1,0 +1,6 @@
+# One block per crackme card on /crackmes/. `url` can be a post, a download, anything.
+- name: "first_crackme"
+  url: "/posts/hello-world/"
+  platform: "Linux"
+  difficulty: "Easy"
+  points: 1

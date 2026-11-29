@@ -1,0 +1,56 @@
+{{- $gb := site.Params.guestbook }}
+{{- $showGuestbook := and .IsHome $gb.enable }}
+<aside class="theme-sidebar" aria-label="Theme controls">
+  <div class="sidebar-stack">
+    <div class="sidebar-column">
+      <div class="theme-window sidebar-options">
+        <div class="window-titlebar">
+          <span class="window-title">options</span>
+        </div>
+        <div class="window-content theme-window-content">
+          <div class="control-grid">
+            <div class="control-block control-block-theme">
+              <div class="cassette-button-group" role="group" aria-label="Theme">
+                <button
+                  class="cassette-button"
+                  type="button"
+                  data-theme-choice="dark"
+                  aria-pressed="false"
+                >dark</button>
+                <button
+                  class="cassette-button"
+                  type="button"
+                  data-theme-choice="light"
+                  aria-pressed="false"
+                >light</button>
+              </div>
+            </div>
+            <div class="control-block">
+              <div class="cassette-button-group">
+                <button class="cassette-button sound-button" type="button" data-sound-toggle aria-pressed="false">
+                  <img class="sound-icon sound-icon-on" src="{{ "img/on.svg" | relURL }}" alt="Sound on" aria-hidden="true">
+                  <img class="sound-icon sound-icon-off" src="{{ "img/off.svg" | relURL }}" alt="Sound off" aria-hidden="true">
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="links-window links-inline sidebar-links" aria-label="Links">
+        <div class="window-titlebar">
+          <span class="window-title">links</span>
+        </div>
+        <div class="window-content">
+          {{ partial "links.html" (dict "columns" true) }}
+        </div>
+      </section>
+    </div>
+    {{- if $showGuestbook }}
+    {{ partial "guestbook.html" . }}
+    {{- end }}
+  </div>
+  {{- if $showGuestbook }}
+  {{ partial "guestbook-dialog.html" . }}
+  {{- end }}
+</aside>

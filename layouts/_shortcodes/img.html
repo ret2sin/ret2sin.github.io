@@ -1,0 +1,4 @@
+{{- /* {{< img src="/img/x.png" title="Window title" side="left|right" >}} — side is optional. */ -}}
+{{- $class := "center" }}
+{{- with .Get "side" }}{{ $class = printf "side-image-window side-image-window-%s" . }}{{ end }}
+{{ partial "image-window.html" (dict "src" ((.Get "src") | relURL) "title" (.Get "title") "alt" (.Get "alt") "class" $class) }}

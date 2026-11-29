@@ -1,0 +1,81 @@
+{{- /* Guestbook window. Entries come from data/guestbook.yaml (newest first). */ -}}
+{{- $gb := site.Params.guestbook }}
+    <section class="guestbook-window sidebar-guestbook" aria-label="Guestbook">
+      <div class="window-titlebar">
+        <span class="window-title">guestbook</span>
+      </div>
+      <div class="window-content">
+        <div class="guestbook-feed" data-guestbook-feed aria-live="polite">
+          {{- range $e := hugo.Data.guestbook }}
+          <div class="guestbook-entry">
+            <span class="guestbook-name">{{ with $e.website }}<a class="guestbook-name-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.name }}</a>{{ else }}{{ $e.name }}{{ end }}</span>
+            <span class="guestbook-sep" aria-hidden="true">&middot;</span>
+            <span class="guestbook-snippet">{{ $e.comment }}</span>
+            <span class="guestbook-full">{{ $e.comment }}</span>
+          </div>
+          {{- end }}
+        </div>
+        <form
+          class="guestbook-form"
+          data-guestbook-form
+          data-guestbook-remote-enabled="{{ if $gb.formAction }}true{{ else }}false{{ end }}"
+          method="post"
+          target="guestbook-hidden-transport"
+          {{- with $gb.formAction }}
+          action="{{ . }}"
+          {{- end }}
+        >
+          <div class="guestbook-row">
+            <input
+              class="guestbook-input"
+              type="text"
+              maxlength="24"
+              placeholder="nickname"
+              aria-label="Nickname"
+              required
+              autocomplete="nickname"
+              data-guestbook-nickname
+              name="{{ $gb.nicknameField }}" id="{{ $gb.nicknameField }}"
+            >
+            <div class="guestbook-actions">
+              <div class="cassette-button-group guestbook-submit-group">
+                <button
+                  class="cassette-button cassette-button-momentary guestbook-send"
+                  type="submit"
+                  data-momentary-button
+                  data-hit-sound-trigger
+                >send</button>
+              </div>
+            </div>
+          </div>
+          <input
+            class="guestbook-input"
+            type="text"
+            maxlength="240"
+            placeholder="website"
+            aria-label="Website"
+            autocomplete="off"
+            data-guestbook-website
+            name="{{ $gb.websiteField }}" id="{{ $gb.websiteField }}"
+          >
+          <textarea
+            class="guestbook-input guestbook-comment"
+            rows="4"
+            placeholder="comment, please be nice"
+            aria-label="Comment"
+            required
+            autocomplete="off"
+            data-guestbook-comment
+            name="{{ $gb.commentField }}" id="{{ $gb.commentField }}"
+            maxlength="240"
+          ></textarea>
+        </form>
+        <iframe
+          name="guestbook-hidden-transport"
+          class="guestbook-transport"
+          title="guestbook submission transport"
+          tabindex="-1"
+          hidden
+        ></iframe>
+      </div>
+    </section>

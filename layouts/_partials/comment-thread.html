@@ -1,0 +1,23 @@
+{{- $c := .c }}
+<details open class="comment-thread{{ if .reply }} comment-thread-reply{{ end }}" id="comment-{{ $c.id }}">
+  <a href="#comment-{{ $c.id }}" class="comment-border-link">
+    <span class="sr-only">Jump to comment</span>
+  </a>
+  <summary>
+    <div class="comment-heading">
+      <span class="comment-name">{{ with $c.website }}<a class="comment-name-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $c.name }}</a>{{ else }}{{ $c.name }}{{ end }}</span>
+      <span class="comment-timestamp">{{ $c.time }}</span>
+    </div>
+  </summary>
+  <div class="comment-body">
+    <p class="comment-text">{{ $c.text }}</p>
+    <button type="button" class="comment-reply-button" data-comment-reply="{{ $c.id }}" data-comment-author="{{ $c.name }}">reply</button>
+  </div>
+  {{- with $c.replies }}
+  <div class="comment-replies">
+    {{- range . }}
+    {{ partial "comment-thread.html" (dict "c" . "reply" true) }}
+    {{- end }}
+  </div>
+  {{- end }}
+</details>

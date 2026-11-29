@@ -1,0 +1,46 @@
+{{- /* Crackmes page: intro text from content/crackmes.md, cards from data/crackmes.yaml. */ -}}
+{{ define "main" }}
+  <article class="document">
+    <header class="document-header">
+      <h1>{{ .Title }}</h1>
+      <div class="meta-line">
+        <time class="page-meta-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="page-meta-reading-time">{{ .Params.readingTime | default .ReadingTime }} min read</span>
+      </div>
+    </header>
+    <div class="document-body">
+      {{ .Content }}
+      <hr>
+      <div class="challenges">
+        <h1>{{ .Title }}</h1>
+        <div class="row">
+          {{- range hugo.Data.crackmes }}
+          <a class="card crackme-list-card" href="{{ .url | relURL }}">
+            <p class="card-title">{{ .name }}</p>
+            <div class="card-data">
+              <div class="card-sub">
+                <span class="term-label">platform</span>
+                <p>{{ .platform }}</p>
+              </div>
+              <div class="card-sub">
+                <span class="term-label">difficulty</span>
+                <p>{{ .difficulty }}</p>
+              </div>
+              <div class="card-sub">
+                <span class="term-label">points</span>
+                <p>{{ .points }}</p>
+              </div>
+            </div>
+          </a>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+    <footer class="document-footer">
+    </footer>
+  </article>
+
+  {{- if and site.Params.comments.enable (ne .Params.comments false) }}
+  {{ partial "comments.html" . }}
+  {{- end }}
+{{ end }}

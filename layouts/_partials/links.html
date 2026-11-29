@@ -1,0 +1,23 @@
+{{- /* Link groups from [[params.links]] in hugo.toml. Call with (dict "columns" true/false). */ -}}
+<div class="links-feed{{ if .columns }} links-columns{{ end }}">
+  {{- range site.Params.links }}
+  <section class="links-group{{ if .showModel }} links-group-personal{{ end }}">
+    <p class="links-group-title">{{ .title }}</p>
+    <ul class="links-list">
+      {{- range .items }}
+      <li class="links-entry">
+        <a class="links-item" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- if and .showModel site.Params.models }}
+    {{- $options := slice }}
+    {{- range site.Params.models }}
+      {{- $options = $options | append (dict "id" .id "model" (.file | relURL) "name" .name) }}
+    {{- end }}
+    {{- $first := index site.Params.models 0 }}
+    <figure class="links-model" data-links-model data-model-state="loading" data-renderer-url="{{ "wasm/model-renderer/model-view.js" | relURL }}" data-model-options="{{ $options | jsonify }}" data-model-id="{{ $first.id }}" data-model-url="{{ $first.file | relURL }}" data-model-name="{{ $first.name }}" data-model-ps1="{{ if eq site.Params.modelPS1Look false }}false{{ else }}true{{ end }}"></figure>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>

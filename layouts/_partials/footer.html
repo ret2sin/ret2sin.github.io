@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="footer-panel">
+    <p>{{ site.Params.footerText }}</p>
+    {{- with site.Params.creditsLabel }}
+    <a class="footer-credits" href="{{ site.Params.creditsURL | relURL }}">{{ . }}</a>
+    {{- end }}
+  </div>
+</footer>
