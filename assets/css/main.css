@@ -2750,3 +2750,12 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 .document-body > p:first-child strong {
   color:var(--link);
 }
+
+/* link entries without a url (e.g. discord handle) */
+.links-text {
+  color:var(--muted);
+}
+.links-text-value {
+  color:var(--text);
+  user-select:all;
+}

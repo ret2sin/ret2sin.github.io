@@ -80,6 +80,12 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
       name = "pwn.college"
       url = "https://pwn.college/hacker/"
 
+  [[params.links]]
+    title = "reach me"
+    [[params.links.items]]
+      name = "discord"
+      text = "@unsulk"                    # no url = shown as plain text instead of a link
+
 # ---- top navigation (home/ posts/ crackmes/ ...) ----------------------------
 # Delete a block to remove a tab; `weight` sets the order.
 [menus]
