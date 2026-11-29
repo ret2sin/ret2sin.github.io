@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <section class="document">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="document-body">{{ . }}</div>
+    {{- end }}
+  </section>
+
+  <section class="document">
+    <h2>{{ len .RegularPages }} {{ if eq (len .RegularPages) 1 }}entry{{ else }}entries{{ end }}</h2>
+    <div class="archive-stack">
+      {{- range .RegularPages.ByDate.Reverse }}
+      {{ partial "page-card.html" . }}
+      {{- end }}
+    </div>
+  </section>
+{{ end }}

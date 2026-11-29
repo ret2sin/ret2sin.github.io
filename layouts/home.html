@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="document">
+    <h2>{{ site.Params.homePostsHeading | default "posts" }}</h2>
+    <div class="archive-stack">
+      {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      {{- with site.Params.homePostLimit }}{{ $posts = first . $posts }}{{ end }}
+      {{- range $posts }}
+      {{ partial "page-card.html" . }}
+      {{- end }}
+    </div>
+  </section>
+{{ end }}

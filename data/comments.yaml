@@ -1,0 +1,17 @@
+# Approved post comments. The key is the post's path WITHOUT the trailing slash
+# (the same value your Google Form receives in its "page" field).
+# `id` must be unique; `replies` can nest as deep as you want.
+#
+# "/posts/hello-world":
+#   - id: "c1"
+#     name: "someone"
+#     website: "https://example.com"
+#     time: "01/11/2026 20:15:00"
+#     text: "nice writeup"
+#     replies:
+#       - id: "c2"
+#         name: "sin"
+#         website: ""
+#         time: "01/11/2026 21:00:00"
+#         text: "thanks!"
+{}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en-us" }}" dir="ltr">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="page page-{{ .Kind }} section-{{ .Section | default "home" }}">
+  <div class="page-frame">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main-content" class="site-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "theme-sidebar.html" . }}
+    {{ partial "footer.html" . }}
+  </div>
+  {{ partial "links-sidebar.html" . }}
+  {{ $models := resources.Get "js/links-models.js" | fingerprint }}
+  <script src="{{ $models.RelPermalink }}" integrity="{{ $models.Data.Integrity }}" crossorigin="anonymous" defer></script>
+</body>
+</html>

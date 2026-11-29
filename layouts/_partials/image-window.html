@@ -1,0 +1,21 @@
+{{- /* The minimizable "window" frame around post images. Params: src, title, alt, class. */ -}}
+<div class="{{ .class | default "center" }} image-window" data-image-window>
+  <div class="window-titlebar">
+    <span class="window-title">{{ .title }}</span>
+    <button
+      class="window-button window-button-icon window-minimize"
+      type="button"
+      aria-expanded="true"
+      aria-label="Minimize image"
+      data-window-toggle
+    >−</button>
+  </div>
+  <div class="window-content">
+    <img
+      class="responsive"
+      src="{{ .src }}"
+      alt="{{ .alt | default .title }}"
+      decoding="async"
+    />
+  </div>
+</div>

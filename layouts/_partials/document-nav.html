@@ -1,0 +1,14 @@
+{{- /* prev = older post, next = newer post (same as the original). */ -}}
+{{- $pages := .CurrentSection.RegularPages.ByDate }}
+{{- $older := $pages.Prev . }}
+{{- $newer := $pages.Next . }}
+{{- if or $older $newer }}
+    <nav class="document-nav" aria-label="Article navigation">
+      {{- with $older }}
+        <a href="{{ .RelPermalink }}">prev: {{ .Title }}</a>
+      {{- end }}
+      {{- with $newer }}
+        <a href="{{ .RelPermalink }}">next: {{ .Title }}</a>
+      {{- end }}
+    </nav>
+{{- end }}

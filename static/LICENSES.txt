@@ -1,0 +1,12 @@
+Credits
+=======
+
+Site design, stylesheet, scripts and 3D model renderer:
+  Based on x3ero0's blog (https://x3ero0.tech), used with the author's permission
+  ("Copying is an act of love, feel free to copy.").
+
+IBM Plex Mono (static/fonts/ibm-plex-mono/):
+  Copyright IBM Corp. — SIL Open Font License 1.1, see static/fonts/ibm-plex-mono/license.txt
+
+3D models (static/models/), UI sounds (static/sfx/), speaker icons, favicon,
+sample post image and the logo-model tool: made for this template, free to reuse.
