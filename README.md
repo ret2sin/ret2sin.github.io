@@ -1,8 +1,5 @@
 # sin's blog — template
 
-A 1:1 rebuild of x3ero0.tech's design as a Hugo site. Same HTML structure, same stylesheet
-(byte-identical after build), same scripts, same 3D renderer. Content is yours.
-
 ## Run it locally
 
 1. Install **Hugo 0.158 or newer** (the standard edition is fine):
