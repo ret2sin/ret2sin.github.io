@@ -72,31 +72,13 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
       url = "https://github.com/ret2sin"
     [[params.links.items]]
       name = "tryhackme"
-      url = "https://tryhackme.com/p/your-username"
+      url = "https://tryhackme.com/p/sinful"
 
   [[params.links]]
     title = "hacking"
     [[params.links.items]]
-      name = "shellphish"
-      url = "https://shellphish.net/"
-    [[params.links.items]]
-      name = "ctf-academy"
-      url = "https://ctf.asu.edu/education/ace-ctf-academy/"
-    [[params.links.items]]
       name = "pwn.college"
-      url = "https://pwn.college"
-    [[params.links.items]]
-      name = "zolutal"
-      url = "https://blog.zolutal.io/"
-    [[params.links.items]]
-      name = "deut-erium"
-      url = "https://deut-erium.github.io/"
-
-  [[params.links]]
-    title = "programming"
-    [[params.links.items]]
-      name = "brightprogrammer.in"
-      url = "https://brightprogrammer.in"
+      url = "https://pwn.college/hacker/"
 
 # ---- top navigation (home/ posts/ crackmes/ ...) ----------------------------
 # Delete a block to remove a tab; `weight` sets the order.
