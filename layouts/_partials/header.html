@@ -1,7 +1,15 @@
 <header class="site-header">
   <div class="header-panel">
     <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-    <p class="header-summary">{{ site.Params.summary }}</p>
+    {{- $quotes := site.Params.quotes | default (slice site.Params.summary) }}
+    <p class="header-summary" id="header-quote">&ldquo;{{ index $quotes 0 }}&rdquo;</p>
+    <script>
+      (() => {
+        const q = {{ $quotes | jsonify | safeJS }};          // the quote list from hugo.toml
+        const el = document.getElementById("header-quote");    // the grey line under the brand
+        el.textContent = "\u201C" + q[Math.floor(Math.random() * q.length)] + "\u201D";  // pick one at random
+      })();
+    </script>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>[menu]</button>
     <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
       <ul class="nav-list">
