@@ -1,4 +1,4 @@
-{{- /* Crackmes section: intro from content/crackmes/_index.md, one card per writeup in content/crackmes/. */ -}}
+{{- /* Card list for a section (crackmes, writeups): intro from the section's _index.md, one card per page. */ -}}
 {{ define "main" }}
   <section class="document">
     <h1>{{ .Title }}</h1>
@@ -19,6 +19,8 @@
             <div class="card-sub"><span class="term-label">date</span><p>{{ .Date.Format "2006-01-02" }}</p></div>
           </div>
         </a>
+        {{- else }}
+        <p class="nil">Nothing here yet.</p>
         {{- end }}
       </div>
     </div>

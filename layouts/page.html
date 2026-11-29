@@ -31,7 +31,7 @@
   {{ partial "comments.html" . }}
   {{- end }}
 
-  {{- if in (slice "posts" "crackmes") .Section }}
+  {{- if in (slice "posts" "crackmes" "writeups") .Section }}
   {{ partial "document-nav.html" . }}
   {{- end }}
 {{ end }}
