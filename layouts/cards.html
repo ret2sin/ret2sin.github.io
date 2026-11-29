@@ -11,9 +11,7 @@
         <a class="card crackme-list-card" href="{{ .RelPermalink }}">
           <p class="card-title">{{ .Title }}{{ if eq .Params.status "wip" }} <span class="crackme-wip">unsolved</span>{{ end }}</p>
           <div class="card-data">
-            {{- with .Params.author_handle }}
-            <div class="card-sub"><span class="term-label">author</span><p>{{ . }}</p></div>
-            {{- end }}
+            <div class="card-sub"><span class="term-label">author</span><p>sin</p></div>
             <div class="card-sub"><span class="term-label">platform</span><p>{{ .Params.platform }}</p></div>
             <div class="card-sub"><span class="term-label">difficulty</span><p>{{ .Params.difficulty | default "?" }}</p></div>
             <div class="card-sub"><span class="term-label">date</span><p>{{ .Date.Format "2006-01-02" }}</p></div>
