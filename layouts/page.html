@@ -9,7 +9,8 @@
       </div>
       {{- if .Params.platform }}
       <div class="meta-line crackme-meta">
-        {{- with .Params.author_handle }}<span>by {{ . }}</span>{{ end }}
+        <span>writeup by sin</span>
+        {{- with .Params.author_handle }}<span>challenge by {{ . }}</span>{{ end }}
         <span>{{ .Params.platform }}</span>
         {{- with .Params.difficulty }}<span>{{ . }}</span>{{ end }}
         {{- with .Params.arch }}<span>{{ . }}</span>{{ end }}
