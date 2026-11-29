@@ -12,7 +12,13 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
 
 [params]
   description = "sin's blog contains vulnerability research notes, crackmes, and CTF writeups."  # search-engine blurb
-  summary = "\"I won't get satisfied until I'm the best in the world.\""   # grey line under the brand
+  # One of these is picked at random on every page load (grey line under the brand).
+  quotes = [
+    "I won't get satisfied until I'm the best in the world.",
+    "I wanted to win...",
+    "Bet on luck.",
+    "I just need to keep working until you can't tell the difference between me and a genius.",
+  ]
   footerText = ""                         # footer line (empty + empty creditsLabel = no footer at all)
   creditsLabel = ""                       # footer link text (empty string hides the link)
   creditsURL = "/LICENSES.txt"            # where the footer link points
@@ -54,13 +60,13 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
   # at random on every page load; keep a single block to always show the same one.
   modelPS1Look = true                     # true = retro PS1 wobble/pixels, false = clean render
   [[params.models]]
-    id = "coin"                           # any unique short id
-    name = "sin coin"                     # screen-reader label
-    file = "/models/sin-coin.glb"         # path under static/
+    id = "puzzle"                         # any unique short id
+    name = "puzzle piece"                 # screen-reader label
+    file = "/models/puzzle.glb"           # path under static/
   [[params.models]]
-    id = "d20"
-    name = "d20 die"
-    file = "/models/d20.glb"
+    id = "rose"
+    name = "rose"
+    file = "/models/rose.glb"
 
   # ---- link boxes (left column on desktop, under options on mobile) --------
   # Each [[params.links]] block is one group; add/remove/reorder freely.
