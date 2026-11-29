@@ -69,7 +69,7 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     showModel = true                      # put the 3D model next to this group (use on one group only)
     [[params.links.items]]
       name = "github"
-      url = "https://github.com/your-username"
+      url = "https://github.com/ret2sin"
     [[params.links.items]]
       name = "tryhackme"
       url = "https://tryhackme.com/p/your-username"
