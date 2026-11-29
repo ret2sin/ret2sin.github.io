@@ -7,6 +7,17 @@
         <time class="page-meta-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
         <span class="page-meta-reading-time">{{ .Params.readingTime | default .ReadingTime }} min read</span>
       </div>
+      {{- if .Params.platform }}
+      <div class="meta-line crackme-meta">
+        {{- with .Params.author_handle }}<span>by {{ . }}</span>{{ end }}
+        <span>{{ .Params.platform }}</span>
+        {{- with .Params.difficulty }}<span>{{ . }}</span>{{ end }}
+        {{- with .Params.arch }}<span>{{ . }}</span>{{ end }}
+        {{- with .Params.format }}<span>{{ . }}</span>{{ end }}
+        {{- with .Params.time }}<span>solved in {{ . }}</span>{{ end }}
+        {{- if eq .Params.status "wip" }}<span class="crackme-wip">unsolved</span>{{ end }}
+      </div>
+      {{- end }}
       {{- end }}
     </header>
     <div class="document-body">
@@ -20,7 +31,7 @@
   {{ partial "comments.html" . }}
   {{- end }}
 
-  {{- if eq .Section "posts" }}
+  {{- if in (slice "posts" "crackmes") .Section }}
   {{ partial "document-nav.html" . }}
   {{- end }}
 {{ end }}

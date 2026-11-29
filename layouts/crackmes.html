@@ -1,46 +1,26 @@
-{{- /* Crackmes page: intro text from content/crackmes.md, cards from data/crackmes.yaml. */ -}}
+{{- /* Crackmes section: intro from content/crackmes/_index.md, one card per writeup in content/crackmes/. */ -}}
 {{ define "main" }}
-  <article class="document">
-    <header class="document-header">
-      <h1>{{ .Title }}</h1>
-      <div class="meta-line">
-        <time class="page-meta-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
-        <span class="page-meta-reading-time">{{ .Params.readingTime | default .ReadingTime }} min read</span>
-      </div>
-    </header>
-    <div class="document-body">
-      {{ .Content }}
-      <hr>
-      <div class="challenges">
-        <h1>{{ .Title }}</h1>
-        <div class="row">
-          {{- range hugo.Data.crackmes }}
-          <a class="card crackme-list-card" href="{{ .url | relURL }}">
-            <p class="card-title">{{ .name }}</p>
-            <div class="card-data">
-              <div class="card-sub">
-                <span class="term-label">platform</span>
-                <p>{{ .platform }}</p>
-              </div>
-              <div class="card-sub">
-                <span class="term-label">difficulty</span>
-                <p>{{ .difficulty }}</p>
-              </div>
-              <div class="card-sub">
-                <span class="term-label">points</span>
-                <p>{{ .points }}</p>
-              </div>
-            </div>
-          </a>
-          {{- end }}
-        </div>
+  <section class="document">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="document-body">{{ . }}</div>
+    {{- end }}
+    <div class="challenges">
+      <div class="row">
+        {{- range .RegularPages.ByDate.Reverse }}
+        <a class="card crackme-list-card" href="{{ .RelPermalink }}">
+          <p class="card-title">{{ .Title }}{{ if eq .Params.status "wip" }} <span class="crackme-wip">unsolved</span>{{ end }}</p>
+          <div class="card-data">
+            {{- with .Params.author_handle }}
+            <div class="card-sub"><span class="term-label">author</span><p>{{ . }}</p></div>
+            {{- end }}
+            <div class="card-sub"><span class="term-label">platform</span><p>{{ .Params.platform }}</p></div>
+            <div class="card-sub"><span class="term-label">difficulty</span><p>{{ .Params.difficulty | default "?" }}</p></div>
+            <div class="card-sub"><span class="term-label">date</span><p>{{ .Date.Format "2006-01-02" }}</p></div>
+          </div>
+        </a>
+        {{- end }}
       </div>
     </div>
-    <footer class="document-footer">
-    </footer>
-  </article>
-
-  {{- if and site.Params.comments.enable (ne .Params.comments false) }}
-  {{ partial "comments.html" . }}
-  {{- end }}
+  </section>
 {{ end }}

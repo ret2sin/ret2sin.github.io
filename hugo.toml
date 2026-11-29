@@ -96,10 +96,6 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     url = "/crackmes/"
     weight = 3
   [[menus.main]]
-    name = "games"
-    url = "/games/"
-    weight = 4
-  [[menus.main]]
     name = "cves"
     url = "/cves/"
     weight = 5

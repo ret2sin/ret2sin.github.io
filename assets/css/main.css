@@ -2730,3 +2730,23 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   }
 }
 
+
+/* crackme writeups */
+.crackme-wip {
+  margin-left:.35rem;
+  padding:0 .35rem;
+  border:1px dashed var(--bad);
+  color:var(--bad);
+  font-size:.75rem;
+  font-weight:400;
+  vertical-align:middle;
+}
+.challenges {
+  margin-top:1rem;
+}
+.crackme-list-card:hover {
+  border-color:var(--link);
+}
+.document-body > p:first-child strong {
+  color:var(--link);
+}
