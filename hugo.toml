@@ -99,6 +99,9 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     [[params.links.items]]
       name = "tryhackme"
       url = "https://tryhackme.com/p/sinful"
+    [[params.links.items]]
+      name = "exercism"
+      url = "https://exercism.org/profiles/ret2sin"
 
   [[params.links]]
     title = "achievements"                # plain-text lines: grey label + white value
