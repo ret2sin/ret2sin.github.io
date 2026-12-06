@@ -1,5 +1,5 @@
 {{- $gb := site.Params.guestbook }}
-{{- $showGuestbook := and .IsHome $gb.enable }}
+{{- $showGuestbook := $gb.enable }}
 <aside class="theme-sidebar" aria-label="Theme controls">
   <div class="sidebar-stack">
     <div class="sidebar-column">
@@ -49,9 +49,7 @@
     {{- if $showGuestbook }}
     {{ partial "guestbook.html" . }}
     {{- end }}
-    {{- if .IsHome }}
     {{ partial "music.html" . }}
-    {{- end }}
   </div>
   {{- if $showGuestbook }}
   {{ partial "guestbook-dialog.html" . }}

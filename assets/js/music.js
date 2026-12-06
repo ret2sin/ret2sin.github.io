@@ -17,6 +17,7 @@
   const knob = $("[data-music-knob]");
   const volValue = $("[data-music-volume-value]");
   const VOL_KEY = "ret2sin-music-volume";
+  const STATE_KEY = "ret2sin-music-state";
 
   let widget = null;
   let sounds = [];
@@ -109,18 +110,66 @@
     if (save) { try { localStorage.setItem(VOL_KEY, String(v)); } catch (e) {} }
   }
 
+  // Carry playback across page loads: save {track, position, playing} as it plays,
+  // then on the next page jump to the same spot. Browsers may block resuming audio
+  // without a click; then it waits, paused, at the right song and time.
+  function saveState(patch) {
+    try {
+      const prev = JSON.parse(sessionStorage.getItem(STATE_KEY) || "{}");
+      sessionStorage.setItem(STATE_KEY, JSON.stringify(Object.assign(prev, patch, { at: Date.now() })));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const st = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+      if (st && typeof st.i === "number" && Date.now() - st.at < 30 * 60 * 1000) return st;
+    } catch (e) {}
+    return null;
+  }
+
+  function restore() {
+    const st = loadState();
+    if (!st || (!st.playing && st.i === 0 && !st.pos)) return;
+    const resumeAt = (st.pos || 0) + (st.playing ? Date.now() - st.at : 0);
+    let done = false;
+    const once = () => {
+      if (done) return;
+      done = true;
+      widget.seekTo(resumeAt);
+      if (!st.playing) widget.pause();
+    };
+    widget.bind(window.SC.Widget.Events.PLAY, once);
+    widget.skip(st.i); // jumps to the saved song (and starts it, if the browser allows)
+  }
+
+  let lastSave = 0;
+
   function init() {
     widget = window.SC.Widget(iframe);
     const E = window.SC.Widget.Events;
     widget.bind(E.READY, () => {
       applyVolume(readVolume(), false);
       refreshSounds();
+      restore();
       setTimeout(refreshSounds, 2000);
       setTimeout(refreshSounds, 6000);
     });
     widget.bind(E.PLAY, () => { setPlaying(true); syncCurrent(); widget.setVolume(volume); });
-    widget.bind(E.PAUSE, () => setPlaying(false));
+    widget.bind(E.PAUSE, () => {
+      setPlaying(false);
+      widget.getPosition((pos) => saveState({ i: current, pos, playing: false }));
+    });
+    widget.bind(E.PLAY_PROGRESS, (e) => {
+      const now = Date.now();
+      if (now - lastSave < 1000) return; // write at most once a second
+      lastSave = now;
+      saveState({ i: current, pos: e.currentPosition, playing: true });
+    });
     widget.bind(E.FINISH, () => setPlaying(false));
+    window.addEventListener("pagehide", () => {
+      if (root.classList.contains("is-playing")) saveState({ playing: true });
+    });
     toggleBtn.addEventListener("click", () => widget.toggle());
     prevBtn.addEventListener("click", () => widget.prev());
     nextBtn.addEventListener("click", () => widget.next());
