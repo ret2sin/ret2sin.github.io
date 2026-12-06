@@ -1000,17 +1000,17 @@ h1 {
 
 .archive-stack {
   display:grid;
-  gap:.1rem;
+  gap:.55rem;
 }
 
 .page-card {
-  padding-top:.1rem;
-  border-top:1px dotted var(--line);
+  padding:.6rem .8rem;
+  border:.75px solid var(--line);
+  background:var(--bg-soft);
 }
 
-.page-card:first-child {
-  padding-top:0;
-  border-top:0;
+.page-card:hover {
+  border-color:var(--line-strong);
 }
 
 .page-card-header {
