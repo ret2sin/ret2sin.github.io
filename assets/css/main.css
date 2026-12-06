@@ -2916,3 +2916,49 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   .music-controls { justify-content:center; }
   .music-disc { width:8rem; height:8rem; grid-row:1; }
 }
+
+/* volume slider (bottom of the music player) */
+.music-volume {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  margin:0 .5rem .45rem;
+}
+
+.music-volume input[type=range] {
+  --fill:60%;
+  flex:1;
+  height:.4rem;
+  margin:0;
+  appearance:none;
+  -webkit-appearance:none;
+  border:.75px solid var(--line);
+  border-radius:0;
+  background:linear-gradient(90deg,var(--link) 0 var(--fill),var(--surface) var(--fill) 100%);
+  cursor:pointer;
+}
+
+.music-volume input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:.75rem;
+  height:1.1rem;
+  border:1px solid var(--window-border);
+  border-radius:.12rem;
+  background:linear-gradient(180deg,#3a3a3a,#161616);
+  box-shadow:0 2px 4px rgba(0,0,0,.4);
+}
+
+.music-volume input[type=range]::-moz-range-thumb {
+  width:.75rem;
+  height:1.1rem;
+  border:1px solid var(--window-border);
+  border-radius:.12rem;
+  background:linear-gradient(180deg,#3a3a3a,#161616);
+  box-shadow:0 2px 4px rgba(0,0,0,.4);
+}
+
+.music-volume-value {
+  min-width:2ch;
+  color:var(--muted);
+  text-align:right;
+}

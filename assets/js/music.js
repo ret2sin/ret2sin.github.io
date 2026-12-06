@@ -14,6 +14,9 @@
   const listEl = $("[data-music-list]");
   const disc = $("[data-music-disc]");
   const art = $("[data-music-art]");
+  const vol = $("[data-music-volume]");
+  const volValue = $("[data-music-volume-value]");
+  const VOL_KEY = "ret2sin-music-volume";
 
   let widget = null;
   let sounds = [];
@@ -85,20 +88,39 @@
     });
   }
 
+  // Volume: remembered per visitor, applied to SoundCloud (0-100).
+  function readVolume() {
+    try {
+      const v = parseInt(localStorage.getItem(VOL_KEY), 10);
+      if (v >= 0 && v <= 100) return v;
+    } catch (e) {}
+    return 60;
+  }
+
+  function applyVolume(v, save) {
+    vol.value = v;
+    volValue.textContent = v;
+    vol.style.setProperty("--fill", v + "%");
+    if (widget) widget.setVolume(v);
+    if (save) { try { localStorage.setItem(VOL_KEY, String(v)); } catch (e) {} }
+  }
+
   function init() {
     widget = window.SC.Widget(iframe);
     const E = window.SC.Widget.Events;
     widget.bind(E.READY, () => {
+      applyVolume(readVolume(), false);
       refreshSounds();
       setTimeout(refreshSounds, 2000);
       setTimeout(refreshSounds, 6000);
     });
-    widget.bind(E.PLAY, () => { setPlaying(true); syncCurrent(); });
+    widget.bind(E.PLAY, () => { setPlaying(true); syncCurrent(); widget.setVolume(Number(vol.value)); });
     widget.bind(E.PAUSE, () => setPlaying(false));
     widget.bind(E.FINISH, () => setPlaying(false));
     toggleBtn.addEventListener("click", () => widget.toggle());
     prevBtn.addEventListener("click", () => widget.prev());
     nextBtn.addEventListener("click", () => widget.next());
+    vol.addEventListener("input", () => applyVolume(Number(vol.value), true));
   }
 
   // Load SoundCloud's Widget API once, then wire everything up.
@@ -109,5 +131,6 @@
   api.onerror = () => { titleEl.textContent = "player blocked — use the strip below"; };
   document.head.appendChild(api);
   setPlaying(false);
+  applyVolume(readVolume(), false);
   disc.classList.add("is-ready");
 })();

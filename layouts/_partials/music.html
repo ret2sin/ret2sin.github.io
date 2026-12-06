@@ -22,6 +22,11 @@
     </div>
     <p class="music-label music-list-title">playlist:</p>
     <ol class="music-list" data-music-list></ol>
+    <label class="music-volume">
+      <span class="music-label">vol:</span>
+      <input type="range" min="0" max="100" step="1" value="60" data-music-volume aria-label="Volume">
+      <span class="music-volume-value" data-music-volume-value>60</span>
+    </label>
     <iframe class="music-embed" data-music-embed title="SoundCloud player" src="{{ $src }}" height="20" scrolling="no" frameborder="no" allow="autoplay"></iframe>
   </div>
 </section>
