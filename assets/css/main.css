@@ -2830,7 +2830,7 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
     repeating-radial-gradient(circle at center,#0a0a0a 0 2px,#161616 2.5px 3.5px),
     #0a0a0a;
   box-shadow:0 0 0 3px #050505,0 6px 18px rgba(0,0,0,.55),inset 0 0 18px rgba(255,59,59,.08);
-  animation:music-spin 3.2s linear infinite;
+  animation:music-spin 7s linear infinite;
   animation-play-state:paused;
 }
 
@@ -2986,7 +2986,13 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 
 /* smaller guestbook so options + guestbook + player fit on one screen */
 .sidebar-guestbook .guestbook-feed {
-  height:5.2rem;
+  height:7.4rem;
+  font-size:1rem;
+  line-height:1.5;
+}
+
+.sidebar-guestbook .guestbook-entry {
+  margin-bottom:.45rem;
 }
 
 .sidebar-guestbook input.guestbook-input {

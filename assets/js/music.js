@@ -26,7 +26,9 @@
   // SoundCloud serves 100px art by default; ask for a bigger copy.
   const bigArt = (url) => (url ? url.replace("-large.", "-t300x300.") : "");
   const artFor = (s) => bigArt(s && (s.artwork_url || (s.user && s.user.avatar_url)));
-  const nameFor = (s, i) => (s && s.title) || `track ${i + 1}`;
+  // Uploaders often use "fancy font" letters (𝐘𝐄𝐀𝐓); NFKC turns them back into normal ones so they use the site font.
+  const plain = (t) => (t && t.normalize ? t.normalize("NFKC") : t);
+  const nameFor = (s, i) => plain(s && s.title) || `track ${i + 1}`;
 
   function setPlaying(on) {
     root.classList.toggle("is-playing", on);
@@ -39,7 +41,7 @@
     if (!s) return;
     current = i;
     titleEl.textContent = nameFor(s, i);
-    artistEl.textContent = (s.user && s.user.username) || "—";
+    artistEl.textContent = plain(s.user && s.user.username) || "—";
     const url = artFor(s);
     if (url) {
       art.src = url;
