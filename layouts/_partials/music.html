@@ -1,29 +1,31 @@
 {{- /* Music player window. Settings: [params.music] in hugo.toml. Logic: assets/js/music.js. */ -}}
 {{- with site.Params.music }}{{ if and .enable .playlist }}
 {{- $src := printf "https://w.soundcloud.com/player/?url=%s&color=%%23ff3b3b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false" (.playlist | urlquery) }}
-<section class="music-window" data-music aria-label="Music player">
+<section class="music-window sidebar-music" data-music aria-label="Music player">
   <div class="window-titlebar">
     <span class="window-title">{{ .title | default "now playing" }}</span>
   </div>
   <div class="window-content music-body">
     <div class="music-top">
+      <div class="music-disc" data-music-disc aria-hidden="true">
+        <img class="music-art" data-music-art alt="" hidden>
+      </div>
       <div class="music-info">
         <p class="music-line"><span class="music-label">song:</span> <span class="music-song" data-music-title>loading…</span></p>
         <p class="music-line"><span class="music-label">by:</span> <span class="music-artist" data-music-artist>—</span></p>
-        <div class="cassette-button-group music-controls">
-          <button type="button" class="cassette-button cassette-button-momentary" data-music-prev aria-label="Previous song">&#9664;&#9664;</button>
-          <button type="button" class="cassette-button" data-music-toggle aria-pressed="false" aria-label="Play">&#9654;</button>
-          <button type="button" class="cassette-button cassette-button-momentary" data-music-next aria-label="Next song">&#9654;&#9654;</button>
+        <div class="music-row">
+          <div class="cassette-button-group music-controls">
+            <button type="button" class="cassette-button cassette-button-momentary" data-music-prev aria-label="Previous song">&#9664;&#9664;</button>
+            <button type="button" class="cassette-button" data-music-toggle aria-pressed="false" aria-label="Play">&#9654;</button>
+            <button type="button" class="cassette-button cassette-button-momentary" data-music-next aria-label="Next song">&#9654;&#9654;</button>
+          </div>
+          <div class="music-knob-wrap">
+            <div class="music-knob" data-music-knob role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" title="volume: drag, scroll or arrow keys">
+              <div class="music-knob-cap"><span class="music-knob-mark"></span></div>
+            </div>
+            <span class="music-knob-label" data-music-volume-value>60</span>
+          </div>
         </div>
-      </div>
-      <div class="music-knob-wrap">
-        <div class="music-knob" data-music-knob role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" title="drag, scroll or use arrow keys">
-          <div class="music-knob-cap"><span class="music-knob-mark"></span></div>
-        </div>
-        <span class="music-knob-label"><span class="music-label">vol</span> <span data-music-volume-value>60</span></span>
-      </div>
-      <div class="music-disc" data-music-disc aria-hidden="true">
-        <img class="music-art" data-music-art alt="" hidden>
       </div>
     </div>
     <p class="music-label music-list-title">playlist:</p>
