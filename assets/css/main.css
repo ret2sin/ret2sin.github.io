@@ -2986,7 +2986,7 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 
 /* smaller guestbook so options + guestbook + player fit on one screen */
 .sidebar-guestbook .guestbook-feed {
-  height:11rem;                                /* more room for messages; entries keep their normal size */
+  height:13rem;                                /* more room for messages; entries keep their normal size */
 }
 
 .sidebar-guestbook input.guestbook-input {
