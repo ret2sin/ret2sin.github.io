@@ -49,6 +49,9 @@
     {{- if $showGuestbook }}
     {{ partial "guestbook.html" . }}
     {{- end }}
+    {{- if .IsHome }}
+    {{ partial "music.html" . }}
+    {{- end }}
   </div>
   {{- if $showGuestbook }}
   {{ partial "guestbook-dialog.html" . }}
