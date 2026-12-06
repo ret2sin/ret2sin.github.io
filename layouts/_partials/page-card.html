@@ -6,7 +6,7 @@
       <span>{{ .Params.readingTime | default .ReadingTime }} min</span>
     </p>
     <span class="page-card-main">
-      <a class="page-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a class="page-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Params.pinned }}<span class="page-card-pin" title="pinned">pinned</span>{{ end }}
       {{- with .Params.summary | default .Params.description }}<span class="page-card-summary">{{ . }}</span>{{ end }}
     </span>
   </header>

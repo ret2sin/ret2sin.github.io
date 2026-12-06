@@ -1,12 +1,19 @@
 {{ define "main" }}
+  {{- /* Home: pinned posts first (pinned: true in a post's front matter), then newest, capped at homePostLimit. */ -}}
+  {{- $all := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{- $pinned := where $all "Params.pinned" true }}
+  {{- $rest := where $all "Params.pinned" "!=" true }}
+  {{- $list := union $pinned $rest }}
+  {{- with site.Params.homePostLimit }}{{ $list = first . $list }}{{ end }}
   <section class="document">
     <h2>{{ site.Params.homePostsHeading | default "posts" }}</h2>
     <div class="archive-stack">
-      {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-      {{- with site.Params.homePostLimit }}{{ $posts = first . $posts }}{{ end }}
-      {{- range $posts }}
+      {{- range $list }}
       {{ partial "page-card.html" . }}
       {{- end }}
     </div>
+    {{- if gt (len $all) (len $list) }}
+    <a class="home-all-posts" href="{{ "posts/" | relURL }}">all posts ({{ len $all }}) &rarr;</a>
+    {{- end }}
   </section>
 {{ end }}
