@@ -1004,13 +1004,28 @@ h1 {
 }
 
 .page-card {
+  position:relative;                           /* anchor for the full-card link below */
   padding:.6rem .8rem;
   border:.75px solid var(--line);
-  background:var(--bg-soft);
+  background:rgba(20,20,20,.35);               /* see-through so the red page glow shows */
+  transition:background .15s,border-color .15s;
 }
 
-.page-card:hover {
+.page-card:hover,.page-card:focus-within {
   border-color:var(--line-strong);
+  background:rgba(60,10,12,.35);
+}
+
+/* the title link stretches over the whole card, so clicking anywhere opens the post */
+.page-card-link::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+
+.page-card:hover .page-card-link {
+  text-decoration:underline;
+  text-underline-offset:3px;
 }
 
 .page-card-header {
