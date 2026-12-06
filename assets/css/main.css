@@ -3000,29 +3000,29 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 
 /* wide desktop (3 columns): right column fills exactly one screen; the playlist shrinks to fit */
 @media(min-width:1840px) {
-  .page-home .theme-sidebar {
+  .theme-sidebar {
     bottom:1.25rem;
   }
-  .page-home .sidebar-stack {
+  .sidebar-stack {
     display:flex;
     flex-direction:column;
     align-items:stretch;
     height:100%;
   }
-  .page-home .sidebar-column,.page-home .sidebar-guestbook {
+  .sidebar-column,.sidebar-guestbook {
     flex:none;
   }
-  .page-home .sidebar-music {
+  .sidebar-music {
     flex:1 1 auto;
     min-height:0;
     display:flex;
     flex-direction:column;
   }
-  .page-home .sidebar-music .music-body {
+  .sidebar-music .music-body {
     flex:1 1 auto;
     min-height:0;
   }
-  .page-home .sidebar-music .music-list {
+  .sidebar-music .music-list {
     max-height:none;
   }
 }
