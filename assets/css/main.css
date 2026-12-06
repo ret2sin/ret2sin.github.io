@@ -2841,7 +2841,7 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   left:50%;
   width:.45rem;
   height:.45rem;
-  margin:-.225rem 0 0 -.225rem;
+  transform:translate(-50%,-50%);              /* exact center, border included */
   border-radius:50%;
   background:var(--bg);
   border:1px solid var(--line-strong);
