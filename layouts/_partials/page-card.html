@@ -5,6 +5,9 @@
       <span aria-hidden="true"> - </span>
       <span>{{ .Params.readingTime | default .ReadingTime }} min</span>
     </p>
-    <a class="page-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="page-card-main">
+      <a class="page-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Params.summary | default .Params.description }}<span class="page-card-summary">{{ . }}</span>{{ end }}
+    </span>
   </header>
 </article>

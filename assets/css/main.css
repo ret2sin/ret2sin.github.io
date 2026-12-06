@@ -1026,8 +1026,21 @@ h1 {
   white-space:nowrap;
 }
 
+.page-card-main {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.6rem;
+  min-width:0;
+}
+
 .page-card-link,.page-card-link:visited {
   color:var(--link);
+}
+
+.page-card-summary {
+  color:var(--muted);
+  font-size:.86rem;
 }
 
 .page-card-meta {
@@ -1934,6 +1947,13 @@ input.pswd {
 body a:hover,body a:visited:hover,body a:focus-visible,body a:visited:focus-visible,body a[class]:hover,body a[class]:visited:hover,body a[class]:focus-visible,body a[class]:visited:focus-visible {
   background:var(--text);
   color:var(--bg);
+}
+
+body a.page-card-link:hover,body a.page-card-link:focus-visible {
+  background:none;
+  color:var(--link);
+  text-decoration:underline;
+  text-underline-offset:3px;
 }
 
 body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,body a.crackme-download-link:focus-visible,body a.crackme-download-link:visited:focus-visible {
