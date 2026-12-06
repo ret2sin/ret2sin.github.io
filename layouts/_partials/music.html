@@ -1,0 +1,30 @@
+{{- /* Music player window. Settings: [params.music] in hugo.toml. Logic: assets/js/music.js. */ -}}
+{{- with site.Params.music }}{{ if and .enable .playlist }}
+{{- $src := printf "https://w.soundcloud.com/player/?url=%s&color=%%23ff3b3b&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false" (.playlist | urlquery) }}
+<section class="music-window" data-music aria-label="Music player">
+  <div class="window-titlebar">
+    <span class="window-title">{{ .title | default "now playing" }}</span>
+  </div>
+  <div class="window-content music-body">
+    <div class="music-top">
+      <div class="music-info">
+        <p class="music-line"><span class="music-label">song:</span> <span class="music-song" data-music-title>loading…</span></p>
+        <p class="music-line"><span class="music-label">by:</span> <span class="music-artist" data-music-artist>—</span></p>
+        <div class="cassette-button-group music-controls">
+          <button type="button" class="cassette-button cassette-button-momentary" data-music-prev aria-label="Previous song">&#9664;&#9664;</button>
+          <button type="button" class="cassette-button" data-music-toggle aria-pressed="false" aria-label="Play">&#9654;</button>
+          <button type="button" class="cassette-button cassette-button-momentary" data-music-next aria-label="Next song">&#9654;&#9654;</button>
+        </div>
+      </div>
+      <div class="music-disc" data-music-disc aria-hidden="true">
+        <img class="music-art" data-music-art alt="" hidden>
+      </div>
+    </div>
+    <p class="music-label music-list-title">playlist:</p>
+    <ol class="music-list" data-music-list></ol>
+    <iframe class="music-embed" data-music-embed title="SoundCloud player" src="{{ $src }}" height="20" scrolling="no" frameborder="no" allow="autoplay"></iframe>
+  </div>
+</section>
+{{- $music := resources.Get "js/music.js" | fingerprint }}
+<script src="{{ $music.RelPermalink }}" integrity="{{ $music.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}{{ end }}

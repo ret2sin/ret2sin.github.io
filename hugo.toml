@@ -79,6 +79,15 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     name = "d20 die"
     file = "/models/d20.glb"
 
+  # ---- music player (home page, under the post list) ------------------------
+  # Audio streams from SoundCloud's official embed (it stays visible as a thin
+  # strip, that's their rule). Your buttons/disc/list control it.
+  # The playlist must be PUBLIC. Starts paused; nothing plays until clicked.
+  [params.music]
+    enable = true                         # false hides the whole player
+    title = "now playing"                 # window title bar text
+    playlist = "https://soundcloud.com/simply_solitude/sets/v12"   # any public SoundCloud playlist or track URL
+
   # ---- link boxes (left column on desktop, under options on mobile) --------
   # Each [[params.links]] block is one group; add/remove/reorder freely.
   [[params.links]]
