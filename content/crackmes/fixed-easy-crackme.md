@@ -4,6 +4,8 @@ author_handle: "Kanax01"
 date: 2026-11-06
 platform: "crackmes.one"
 difficulty: "Easy"
+category: "rev"
+minutes: 6
 points: 1
 arch: "x86-64"
 format: "PE (Windows)"

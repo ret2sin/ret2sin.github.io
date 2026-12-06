@@ -1,26 +1,63 @@
-{{- /* Card list for a section (crackmes, writeups): intro from the section's _index.md, one card per page. */ -}}
+{{- /* Interactive writeup ledger for crackmes/writeups: filter chips + sortable table. Logic: assets/js/crackme-table.js */ -}}
 {{ define "main" }}
   <section class="document">
     <h1>{{ .Title }}</h1>
     {{- with .Content }}
     <div class="document-body">{{ . }}</div>
     {{- end }}
-    <div class="challenges">
-      <div class="row">
-        {{- range .RegularPages.ByDate.Reverse }}
-        <a class="card crackme-list-card" href="{{ .RelPermalink }}">
-          <p class="card-title">{{ .Title }}{{ if eq .Params.status "wip" }} <span class="crackme-wip">unsolved</span>{{ end }}</p>
-          <div class="card-data">
-            <div class="card-sub"><span class="term-label">author</span><p>sin</p></div>
-            <div class="card-sub"><span class="term-label">platform</span><p>{{ .Params.platform }}</p></div>
-            <div class="card-sub"><span class="term-label">difficulty</span><p>{{ .Params.difficulty | default "?" }}</p></div>
-            <div class="card-sub"><span class="term-label">date</span><p>{{ .Date.Format "2006-01-02" }}</p></div>
-          </div>
-        </a>
-        {{- else }}
-        <p class="nil">Nothing here yet.</p>
-        {{- end }}
+
+    {{- $pages := .RegularPages.ByDate.Reverse }}
+    {{- if $pages }}
+    <div class="ledger" data-ledger>
+      <div class="ledger-controls">
+        <div class="ledger-filters" data-filter-group="cat" role="group" aria-label="Filter by category">
+          <button type="button" class="chip is-on" data-filter="all">all <span class="chip-n" data-count="all"></span></button>
+          <button type="button" class="chip" data-filter="pwn">pwn <span class="chip-n" data-count="pwn"></span></button>
+          <button type="button" class="chip" data-filter="rev">rev <span class="chip-n" data-count="rev"></span></button>
+        </div>
+        <label class="ledger-wip"><input type="checkbox" data-hide-wip> solved only</label>
       </div>
+
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th class="sortable is-sorted-desc" data-sort="date" aria-sort="descending"><button type="button">date</button></th>
+            <th class="col-title sortable" data-sort="title"><button type="button">challenge</button></th>
+            <th class="sortable" data-sort="platform"><button type="button">platform</button></th>
+            <th class="sortable" data-sort="diff"><button type="button">difficulty</button></th>
+            <th class="col-cat sortable" data-sort="cat"><button type="button">type</button></th>
+            <th class="col-time sortable" data-sort="time"><button type="button">time</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $pages }}
+          {{- $d := lower (.Params.difficulty | default "") }}
+          {{- $diffRank := index (dict "easy" 1 "medium" 2 "hard" 3 "insane" 4) $d | default 0 }}
+          {{- $wip := eq .Params.status "wip" }}
+          <tr class="ledger-row"
+              data-cat="{{ .Params.category | default "rev" }}"
+              data-wip="{{ if $wip }}1{{ else }}0{{ end }}"
+              data-date="{{ .Date.Format "20060102" }}"
+              data-title="{{ lower .Title }}"
+              data-platform="{{ lower .Params.platform }}"
+              data-diff="{{ $diffRank }}"
+              data-time="{{ .Params.minutes | default 0 }}">
+            <td class="c-date">{{ .Date.Format "2006-01-02" }}</td>
+            <td class="c-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if $wip }} <span class="crackme-wip">unsolved</span>{{ end }}</td>
+            <td class="c-platform">{{ .Params.platform }}</td>
+            <td class="c-diff">{{ with .Params.difficulty }}<span class="diff diff-{{ $d }}">{{ . }}</span>{{ else }}<span class="nil">—</span>{{ end }}</td>
+            <td class="c-cat"><span class="cat-tag cat-{{ .Params.category | default "rev" }}">{{ .Params.category | default "rev" }}</span></td>
+            <td class="c-time">{{ with .Params.time }}{{ . }}{{ else }}<span class="nil">—</span>{{ end }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+      <p class="ledger-empty" data-empty hidden>Nothing matches that filter.</p>
     </div>
+    {{- $js := resources.Get "js/crackme-table.js" | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- else }}
+    <p class="nil">Nothing here yet.</p>
+    {{- end }}
   </section>
 {{ end }}

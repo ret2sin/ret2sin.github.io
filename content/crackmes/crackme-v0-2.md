@@ -4,6 +4,8 @@ author_handle: "lafarge (crackmes.de)"
 date: 2026-11-09
 platform: "crackmes.one"
 difficulty: "Medium"
+category: "rev"
+minutes: 60
 points: 20
 arch: "x86"
 format: "PE (Windows)"

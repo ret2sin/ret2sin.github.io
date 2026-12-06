@@ -4,6 +4,8 @@ author_handle: "DearQA"
 date: 2026-11-29
 platform: "TryHackMe"
 difficulty: "Easy"
+category: "pwn"
+minutes: 30
 arch: "x86-64"
 format: "ELF"
 time: "~30 min"
