@@ -4,6 +4,8 @@ author_handle: "Monsignor"
 date: 2026-11-09
 platform: "crackmes.one"
 difficulty: "Easy"
+category: "rev"
+minutes: 6
 points: 5
 arch: "x86-64"
 format: "PE (Windows)"

@@ -3032,3 +3032,154 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
     order:3;
   }
 }
+
+/* ---- crackme/writeup ledger (layouts/cards.html) --------------------------- */
+.ledger {
+  margin-top:1.25rem;
+}
+
+.ledger-controls {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  margin-bottom:.8rem;
+}
+
+.ledger-filters {
+  display:flex;
+  gap:.4rem;
+}
+
+.chip {
+  font:inherit;
+  font-size:.86rem;
+  padding:.28rem .7rem;
+  border:.75px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  cursor:pointer;
+  border-radius:0;
+}
+
+.chip:hover {
+  color:var(--text);
+  border-color:var(--line-strong);
+}
+
+.chip.is-on {
+  color:var(--link);
+  border-color:var(--link);
+}
+
+.chip-n {
+  color:var(--faint,#605f6c);
+  font-size:.78rem;
+}
+
+.ledger-wip {
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.86rem;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+.ledger-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+}
+
+.ledger-table th,.ledger-table td {
+  text-align:left;
+  padding:.5rem .6rem;
+  border-bottom:.75px solid var(--line);
+  white-space:nowrap;
+}
+
+.ledger-table thead th {
+  color:var(--muted);
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.02em;
+  text-transform:lowercase;
+  border-bottom:1px solid var(--line-strong);
+}
+
+.ledger-table th.sortable button {
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:.3rem;
+}
+
+.ledger-table th.sortable button:hover {
+  color:var(--text);
+}
+
+.ledger-table th.sortable button::after {
+  content:"\2195";                       /* up-down arrow, dimmed until sorted */
+  opacity:.3;
+  font-size:.8em;
+}
+
+.ledger-table th.is-sorted-asc button::after { content:"\2191"; opacity:1; color:var(--link); }
+.ledger-table th.is-sorted-desc button::after { content:"\2193"; opacity:1; color:var(--link); }
+
+.ledger-row td.c-title {
+  white-space:normal;
+}
+
+.c-title a {
+  color:var(--link);
+  text-decoration:none;
+}
+
+.c-title a:hover {
+  text-decoration:underline;
+}
+
+.ledger-row:hover td {
+  background:var(--surface);
+}
+
+/* difficulty badges — the color code: easy green, medium yellow, hard red, insane purple */
+.diff {
+  display:inline-block;
+  padding:.1rem .5rem;
+  font-size:.8rem;
+  border:1px solid currentColor;
+  border-radius:2px;
+}
+
+.diff-easy   { color:#5fb87a; }
+.diff-medium { color:#d8b33a; }
+.diff-hard   { color:#e0564e; }
+.diff-insane { color:#b071e0; }
+
+.cat-tag {
+  font-size:.78rem;
+  color:var(--muted);
+  font-family:var(--mono,inherit);
+}
+
+.cat-pwn { color:#e0564e; }
+.cat-rev { color:#7cc6cf; }
+
+.ledger-empty {
+  color:var(--muted);
+  padding:1rem .2rem;
+}
+
+@media(max-width:640px) {
+  .ledger-table .col-cat,.ledger-table .c-cat { display:none; }
+  .ledger-table th,.ledger-table td { padding:.45rem .4rem; font-size:.84rem; }
+}

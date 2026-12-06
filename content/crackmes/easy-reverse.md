@@ -4,6 +4,8 @@ author_handle: "cbm-hackers"
 date: 2026-11-06
 platform: "crackmes.one"
 difficulty: "Easy"
+category: "rev"
+minutes: 20
 points: 5
 arch: "x86-64"
 format: "ELF"
