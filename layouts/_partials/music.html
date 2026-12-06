@@ -16,17 +16,18 @@
           <button type="button" class="cassette-button cassette-button-momentary" data-music-next aria-label="Next song">&#9654;&#9654;</button>
         </div>
       </div>
+      <div class="music-knob-wrap">
+        <div class="music-knob" data-music-knob role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" title="drag, scroll or use arrow keys">
+          <div class="music-knob-cap"><span class="music-knob-mark"></span></div>
+        </div>
+        <span class="music-knob-label"><span class="music-label">vol</span> <span data-music-volume-value>60</span></span>
+      </div>
       <div class="music-disc" data-music-disc aria-hidden="true">
         <img class="music-art" data-music-art alt="" hidden>
       </div>
     </div>
     <p class="music-label music-list-title">playlist:</p>
     <ol class="music-list" data-music-list></ol>
-    <label class="music-volume">
-      <span class="music-label">vol:</span>
-      <input type="range" min="0" max="100" step="1" value="60" data-music-volume aria-label="Volume">
-      <span class="music-volume-value" data-music-volume-value>60</span>
-    </label>
     <iframe class="music-embed" data-music-embed title="SoundCloud player" src="{{ $src }}" height="20" scrolling="no" frameborder="no" allow="autoplay"></iframe>
   </div>
 </section>
