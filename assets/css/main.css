@@ -2821,8 +2821,8 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 /* the record: grooves + cover art as the center label, spins only while playing */
 .music-disc {
   position:relative;
-  width:6.4rem;
-  height:6.4rem;
+  width:5.2rem;
+  height:5.2rem;
   border-radius:50%;
   border:1px solid var(--line-strong);
   background:
@@ -2986,13 +2986,7 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 
 /* smaller guestbook so options + guestbook + player fit on one screen */
 .sidebar-guestbook .guestbook-feed {
-  height:7.4rem;
-  font-size:1rem;
-  line-height:1.5;
-}
-
-.sidebar-guestbook .guestbook-entry {
-  margin-bottom:.45rem;
+  height:11rem;                                /* more room for messages; entries keep their normal size */
 }
 
 .sidebar-guestbook input.guestbook-input {
