@@ -3383,6 +3383,30 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 .stats-foot dd { margin:0; font-size:.92rem; color:var(--text); font-variant-numeric:tabular-nums; }
 .stats-foot dd.is-bad { color:var(--bad); }
 
+/* sidebar copy: compact so links + stats fit a 1080p screen without scrolling.
+   Ring beside a bar-less legend (the ring already shows the split), tighter spacing. */
+.stats-sidebar .stats-body {
+  grid-template-columns:7.6rem 1fr;
+  grid-template-areas:"ring tabs" "ring legend" "foot foot";
+  column-gap:.85rem;
+  row-gap:.4rem;
+  padding:.5rem .55rem .45rem;
+}
+.stats-sidebar .stats-main { display:contents; }                  /* let ring/legend sit in the body grid next to the tabs */
+.stats-sidebar .stats-tabs { grid-area:tabs; gap:.3rem; }
+.stats-sidebar .stats-tabs .chip { padding:.12rem .42rem; font-size:.72rem; }
+.stats-sidebar .stats-ring { grid-area:ring; align-self:center; max-width:7.6rem; }
+.stats-sidebar .stats-legend { grid-area:legend; gap:.1rem; }
+.stats-sidebar .stats-foot { grid-area:foot; }
+.stats-sidebar .stats-big { font-size:1.6rem; }
+.stats-sidebar .stats-of { font-size:.74rem; }
+.stats-sidebar .stats-label { font-size:.56rem; }
+.stats-sidebar .stats-row { grid-template-columns:1fr auto; padding:.14rem .3rem; }
+.stats-sidebar .stats-bar { display:none; }
+.stats-sidebar .stats-foot { padding-top:.45rem; }
+.stats-sidebar .stats-foot dt { font-size:.58rem; }
+.stats-sidebar .stats-foot dd { font-size:.84rem; }
+
 @media(max-width:480px) {
   .stats-inline .stats-main { grid-template-columns:1fr; justify-items:center; }
   .stats-inline .stats-legend { max-width:20rem; }
