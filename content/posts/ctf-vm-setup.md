@@ -1,7 +1,7 @@
 ---
-title: "My CTF VM Setup"
+title: "Why I don't use Kali for pwn"
 date: 2026-12-06
-summary: "the VM I use for pwn and reversing"
+summary: "the Ubuntu VM I actually pwn in"
 description: "How I set up a dedicated Ubuntu VM for reverse engineering and binary exploitation, and why."
 ---
 
