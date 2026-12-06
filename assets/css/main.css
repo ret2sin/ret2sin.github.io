@@ -1053,9 +1053,15 @@ h1 {
   color:var(--link);
 }
 
-.page-card-summary {
+.page-card-summary {                           /* reads like a code comment: // summary */
   color:var(--muted);
-  font-size:.86rem;
+  font-style:italic;
+}
+
+.page-card-summary::before {
+  content:"// ";
+  color:var(--titlebar-line);
+  font-style:normal;
 }
 
 .page-card-meta {
