@@ -44,6 +44,7 @@
       root.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("is-on", b === btn));
       cat = btn.dataset.filter;
       applyFilter();
+      document.dispatchEvent(new CustomEvent("ledger:filter", { detail: { cat } }));  // keeps the stats ring in step
     });
   });
 

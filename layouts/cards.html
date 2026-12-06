@@ -7,6 +7,10 @@
     {{- end }}
 
     {{- $pages := .RegularPages.ByDate.Reverse }}
+    {{- $isCrackmes := eq .Section "crackmes" }}
+    {{- if and $pages $isCrackmes }}
+    {{ partial "crackme-stats.html" (dict "variant" "inline") }}{{/* hidden on wide screens, where the sidebar copy shows */}}
+    {{- end }}
     {{- if $pages }}
     <div class="ledger" data-ledger>
       <div class="ledger-controls">
@@ -56,6 +60,10 @@
     </div>
     {{- $js := resources.Get "js/crackme-table.js" | fingerprint }}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- if $isCrackmes }}
+    {{- $stats := resources.Get "js/crackme-stats.js" | fingerprint }}
+    <script src="{{ $stats.RelPermalink }}" integrity="{{ $stats.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{- end }}
     {{- else }}
     <p class="nil">Nothing here yet.</p>
     {{- end }}
