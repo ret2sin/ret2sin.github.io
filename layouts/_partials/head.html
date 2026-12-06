@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ff3b3b">{{/* Discord uses this for the link-preview stripe; the script below switches it back to the page color in browsers */}}
 {{- $ogTitle := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
 {{- $ogDesc := .Description | default site.Params.description }}
-{{- $ogImage := printf "%s?v=3" ("img/og-banner.png" | absURL) }}{{/* banner shown when the link is shared (Discord, X, iMessage...). Source: tools/og-banner.html */}}
+{{- $ogImage := printf "%s?v=4" ("img/og-banner.png" | absURL) }}{{/* banner shown when the link is shared (Discord, X, iMessage...). Source: tools/og-banner.html */}}
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $ogTitle }}">
