@@ -3218,3 +3218,45 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   .ledger-table .col-cat,.ledger-table .c-cat { display:none; }
   .ledger-table th,.ledger-table td { padding:.45rem .4rem; font-size:.84rem; }
 }
+
+/* ---- section archive (layouts/section.html) --------------------------------- */
+.archive-head {
+  display:flex;
+  align-items:baseline;
+  gap:.7rem;
+  margin-bottom:.35rem;
+}
+
+.archive-head h1 {
+  margin:0;
+}
+
+.archive-count {
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.archive-count::before {
+  content:"· ";
+}
+
+.archive-intro {
+  color:var(--muted);
+  margin-bottom:1.4rem;
+}
+
+.archive-intro p {
+  margin:0;
+}
+
+.archive-year {
+  margin:1.2rem 0 .55rem;
+  color:var(--muted);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+
+.archive-year:first-of-type {
+  margin-top:0;
+}

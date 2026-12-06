@@ -1,17 +1,25 @@
+{{- /* Archive for a section (posts): one heading + count, optional intro from _index.md, posts grouped by year. */ -}}
 {{ define "main" }}
-  <section class="document">
-    <h1>{{ .Title }}</h1>
+  {{- $pages := .RegularPages.ByDate.Reverse }}
+  {{- $n := len $pages }}
+  <section class="document archive">
+    <header class="archive-head">
+      <h1>{{ lower .Title }}</h1>
+      <span class="archive-count">{{ $n }} {{ if eq $n 1 }}entry{{ else }}entries{{ end }}</span>
+    </header>
     {{- with .Content }}
-    <div class="document-body">{{ . }}</div>
+    <div class="archive-intro">{{ . }}</div>
     {{- end }}
-  </section>
 
-  <section class="document">
-    <h2>{{ len .RegularPages }} {{ if eq (len .RegularPages) 1 }}entry{{ else }}entries{{ end }}</h2>
+    {{- range $pages.GroupByDate "2006" }}
+    <h2 class="archive-year">{{ .Key }}</h2>
     <div class="archive-stack">
-      {{- range .RegularPages.ByDate.Reverse }}
+      {{- range .Pages }}
       {{ partial "page-card.html" . }}
       {{- end }}
     </div>
+    {{- else }}
+    <p class="nil">Nothing here yet.</p>
+    {{- end }}
   </section>
 {{ end }}
