@@ -2774,7 +2774,7 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 
 .music-top {
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
   gap:1rem;
   align-items:center;
   padding:.4rem .5rem .2rem;
@@ -2917,48 +2917,80 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   .music-disc { width:8rem; height:8rem; grid-row:1; }
 }
 
-/* volume slider (bottom of the music player) */
-.music-volume {
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  margin:0 .5rem .45rem;
+
+/* volume knob (between the controls and the disc) */
+.music-knob-wrap {
+  display:grid;
+  justify-items:center;
+  gap:.45rem;
+  justify-self:center;
 }
 
-.music-volume input[type=range] {
-  --fill:60%;
-  flex:1;
-  height:.4rem;
-  margin:0;
-  appearance:none;
-  -webkit-appearance:none;
-  border:.75px solid var(--line);
-  border-radius:0;
-  background:linear-gradient(90deg,var(--link) 0 var(--fill),var(--surface) var(--fill) 100%);
-  cursor:pointer;
+.music-knob {
+  --v:60;
+  position:relative;
+  width:6.2rem;
+  height:6.2rem;
+  border-radius:50%;
+  /* 270deg dial: red arc = current volume, dark arc = the rest */
+  background:conic-gradient(from 225deg,var(--link) 0deg calc(var(--v) * 2.7deg),#1f1f1f calc(var(--v) * 2.7deg) 270deg,transparent 270deg 360deg);
+  box-shadow:0 0 calc(var(--v) * .12px) rgba(255,59,59,.35);
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  outline:none;
 }
 
-.music-volume input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance:none;
-  width:.75rem;
-  height:1.1rem;
+.music-knob.is-turning {
+  cursor:grabbing;
+}
+
+.music-knob:focus-visible {
+  box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--link);
+}
+
+.music-knob-cap {
+  position:absolute;
+  inset:.55rem;
+  border-radius:50%;
   border:1px solid var(--window-border);
-  border-radius:.12rem;
-  background:linear-gradient(180deg,#3a3a3a,#161616);
-  box-shadow:0 2px 4px rgba(0,0,0,.4);
+  background:
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.035) 0deg 4deg,rgba(0,0,0,.05) 4deg 8deg),
+    radial-gradient(circle at 35% 30%,#3c3c3c,#141414 70%);
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.6);
+  transform:rotate(calc(-135deg + var(--v) * 2.7deg));
 }
 
-.music-volume input[type=range]::-moz-range-thumb {
-  width:.75rem;
+.music-knob-mark {
+  position:absolute;
+  top:.4rem;
+  left:50%;
+  width:3px;
   height:1.1rem;
-  border:1px solid var(--window-border);
-  border-radius:.12rem;
-  background:linear-gradient(180deg,#3a3a3a,#161616);
-  box-shadow:0 2px 4px rgba(0,0,0,.4);
+  margin-left:-1.5px;
+  border-radius:2px;
+  background:var(--link);
+  box-shadow:0 0 6px rgba(255,59,59,.8);
 }
 
-.music-volume-value {
-  min-width:2ch;
-  color:var(--muted);
-  text-align:right;
+.music-knob-label {
+  font-size:.8rem;
+  color:var(--text);
+}
+
+/* home page on desktop: player starts ~2/3 down the first screen (scroll to see all of it) */
+@media(min-width:721px) {
+  .page-home .site-main {
+    display:flex;
+    flex-direction:column;
+    min-height:calc(100vh + 3rem);
+  }
+  .page-home .music-window {
+    margin-top:auto;
+  }
+}
+
+@media(max-width:720px) {
+  .music-top { grid-template-columns:1fr; }
+  .music-knob-wrap { justify-self:center; }
 }

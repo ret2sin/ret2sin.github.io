@@ -14,7 +14,7 @@
   const listEl = $("[data-music-list]");
   const disc = $("[data-music-disc]");
   const art = $("[data-music-art]");
-  const vol = $("[data-music-volume]");
+  const knob = $("[data-music-knob]");
   const volValue = $("[data-music-volume-value]");
   const VOL_KEY = "ret2sin-music-volume";
 
@@ -97,10 +97,14 @@
     return 60;
   }
 
+  let volume = 60;
+
   function applyVolume(v, save) {
-    vol.value = v;
+    v = Math.max(0, Math.min(100, Math.round(v)));
+    volume = v;
+    knob.style.setProperty("--v", v);
+    knob.setAttribute("aria-valuenow", v);
     volValue.textContent = v;
-    vol.style.setProperty("--fill", v + "%");
     if (widget) widget.setVolume(v);
     if (save) { try { localStorage.setItem(VOL_KEY, String(v)); } catch (e) {} }
   }
@@ -114,13 +118,12 @@
       setTimeout(refreshSounds, 2000);
       setTimeout(refreshSounds, 6000);
     });
-    widget.bind(E.PLAY, () => { setPlaying(true); syncCurrent(); widget.setVolume(Number(vol.value)); });
+    widget.bind(E.PLAY, () => { setPlaying(true); syncCurrent(); widget.setVolume(volume); });
     widget.bind(E.PAUSE, () => setPlaying(false));
     widget.bind(E.FINISH, () => setPlaying(false));
     toggleBtn.addEventListener("click", () => widget.toggle());
     prevBtn.addEventListener("click", () => widget.prev());
     nextBtn.addEventListener("click", () => widget.next());
-    vol.addEventListener("input", () => applyVolume(Number(vol.value), true));
   }
 
   // Load SoundCloud's Widget API once, then wire everything up.
@@ -130,6 +133,40 @@
   api.onload = init;
   api.onerror = () => { titleEl.textContent = "player blocked — use the strip below"; };
   document.head.appendChild(api);
+  // Knob input: drag (up/right = louder), mouse wheel, or keyboard.
+  let drag = null;
+  knob.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, v: volume };
+    knob.setPointerCapture(e.pointerId);
+    knob.classList.add("is-turning");
+    e.preventDefault();
+  });
+  knob.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const delta = (drag.y - e.clientY) + (e.clientX - drag.x); // ~150px of travel = full range
+    applyVolume(drag.v + delta / 1.5, false);
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    knob.classList.remove("is-turning");
+    applyVolume(volume, true);
+  };
+  knob.addEventListener("pointerup", endDrag);
+  knob.addEventListener("pointercancel", endDrag);
+  knob.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    applyVolume(volume + (e.deltaY < 0 ? 5 : -5), true);
+  }, { passive: false });
+  knob.addEventListener("keydown", (e) => {
+    const step = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 10, PageDown: -10 }[e.key];
+    if (step) applyVolume(volume + step, true);
+    else if (e.key === "Home") applyVolume(0, true);
+    else if (e.key === "End") applyVolume(100, true);
+    else return;
+    e.preventDefault();
+  });
+
   setPlaying(false);
   applyVolume(readVolume(), false);
   disc.classList.add("is-ready");
