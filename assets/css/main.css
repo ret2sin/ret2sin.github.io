@@ -2759,3 +2759,160 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   color:var(--text);
   user-select:all;
 }
+
+/* ---- music player (layouts/_partials/music.html) ---------------------------- */
+.music-window {
+  margin-top:1.5rem;
+  border:.75px solid var(--window-border);
+  background:var(--window-frame);
+  font-size:.88rem;
+}
+
+.music-window .window-title {
+  font-size:.82rem;
+}
+
+.music-top {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:1rem;
+  align-items:center;
+  padding:.4rem .5rem .2rem;
+}
+
+.music-line {
+  margin:0 0 .25rem;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.music-label {
+  color:var(--muted);
+}
+
+.music-song {
+  color:var(--link);
+}
+
+.music-controls {
+  margin-top:.9rem;
+}
+
+.music-controls .cassette-button {
+  min-width:3.4rem;
+  font-size:.75rem;
+  letter-spacing:-.08em;
+}
+
+/* the record: grooves + cover art as the center label, spins only while playing */
+.music-disc {
+  position:relative;
+  width:9.5rem;
+  height:9.5rem;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:
+    radial-gradient(circle at center,transparent 0 31%,rgba(255,59,59,.10) 31.5% 32.5%,transparent 33%),
+    repeating-radial-gradient(circle at center,#0a0a0a 0 2px,#161616 2.5px 3.5px),
+    #0a0a0a;
+  box-shadow:0 0 0 3px #050505,0 6px 18px rgba(0,0,0,.55),inset 0 0 18px rgba(255,59,59,.08);
+  animation:music-spin 3.2s linear infinite;
+  animation-play-state:paused;
+}
+
+.music-disc::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:.55rem;
+  height:.55rem;
+  margin:-.275rem 0 0 -.275rem;
+  border-radius:50%;
+  background:var(--bg);
+  border:1px solid var(--line-strong);
+}
+
+.music-art {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:38%;
+  height:38%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--titlebar-line);
+}
+
+.music-window.is-playing .music-disc {
+  animation-play-state:running;
+}
+
+@keyframes music-spin {
+  to { transform:rotate(360deg); }
+}
+
+.music-list-title {
+  margin:.6rem .5rem .2rem;
+}
+
+.music-list {
+  max-height:10rem;
+  overflow-y:auto;
+  margin:0 .5rem .5rem;
+  padding:.3rem .35rem .3rem 2rem;
+  border:.75px solid var(--line);
+  background:var(--surface);
+}
+
+.music-item {
+  color:var(--muted);
+}
+
+.music-item-button {
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:none;
+  color:var(--text);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.music-item-button:hover,.music-item-button:focus-visible {
+  color:var(--link);
+}
+
+.music-item.is-current .music-item-button {
+  color:var(--link);
+}
+
+.music-item.is-current::marker {
+  color:var(--link);
+}
+
+.music-embed {
+  display:block;
+  width:calc(100% - 1rem);
+  height:20px;
+  margin:0 .5rem .45rem;
+  border:0;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .music-disc { animation:none; }
+}
+
+@media(max-width:720px) {
+  .music-top { grid-template-columns:1fr; justify-items:center; text-align:center; }
+  .music-info { width:100%; }
+  .music-controls { justify-content:center; }
+  .music-disc { width:8rem; height:8rem; grid-row:1; }
+}
