@@ -3260,3 +3260,19 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
 .archive-year:first-of-type {
   margin-top:0;
 }
+
+/* pinned tag + "all posts" link on home */
+.page-card-pin {
+  font-size:.72rem;
+  color:var(--link);
+  border:1px solid var(--line-strong);
+  padding:0 .35rem;
+  letter-spacing:.04em;
+}
+
+.home-all-posts,.home-all-posts:visited {
+  display:inline-block;
+  margin-top:.7rem;
+  font-size:.86rem;
+  color:var(--muted);
+}
