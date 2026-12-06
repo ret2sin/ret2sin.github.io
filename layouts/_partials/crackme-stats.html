@@ -1,0 +1,38 @@
+{{- /* Crackme stats ring: per-difficulty share of every crackme on the site, solved vs unsolved.
+       Call with (dict "variant" "sidebar"|"inline"). Data comes straight from content/crackmes front matter,
+       so it never drifts from the table. Logic: assets/js/crackme-stats.js (loaded once by layouts/cards.html). */ -}}
+{{- $sec := site.GetPage "/crackmes" }}
+{{- $items := slice }}
+{{- with $sec }}
+  {{- range .RegularPages }}
+    {{- $items = $items | append (dict
+          "c" (.Params.category | default "rev")
+          "d" (lower (.Params.difficulty | default ""))
+          "w" (eq .Params.status "wip")
+          "m" (.Params.minutes | default 0)) }}
+  {{- end }}
+{{- end }}
+<section class="links-window stats-window stats-{{ .variant }}" data-crackme-stats data-items="{{ $items | jsonify }}" aria-label="Crackme stats">
+  <div class="window-titlebar">
+    <span class="window-title">stats</span>
+    <span class="stats-title-meta" data-stats-meta></span>
+  </div>
+  <div class="window-content stats-body">
+    <div class="stats-tabs" role="group" aria-label="Filter stats by type">
+      <button type="button" class="chip is-on" data-stats-filter="all">all <span class="chip-n" data-stats-count="all"></span></button>
+      <button type="button" class="chip" data-stats-filter="pwn">pwn <span class="chip-n" data-stats-count="pwn"></span></button>
+      <button type="button" class="chip" data-stats-filter="rev">rev <span class="chip-n" data-stats-count="rev"></span></button>
+    </div>
+    <div class="stats-main">
+      <div class="stats-ring" data-ring-wrap>
+        <svg viewBox="0 0 120 120" role="img" aria-label="Solved crackmes by difficulty" data-ring></svg>
+        <div class="stats-center" aria-live="polite">
+          <span class="stats-frac"><span class="stats-big" data-center-n>0</span><span class="stats-of" data-center-of>/0</span></span>
+          <span class="stats-label" data-center-label>solved</span>
+        </div>
+      </div>
+      <ul class="stats-legend" data-legend></ul>
+    </div>
+    <dl class="stats-foot" data-foot></dl>
+  </div>
+</section>
