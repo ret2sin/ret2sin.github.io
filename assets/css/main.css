@@ -3599,21 +3599,24 @@ body a.crackme-download-link:hover,body a.crackme-download-link:visited:hover,bo
   padding:0 0 .4rem; color:var(--ink); overflow:hidden;
 }
 .cn-spine-band { width:100%; height:14px; flex:none; background:var(--band); border-bottom:1px solid var(--accent); opacity:.95; }
+.cn-spine-title {
+  flex:1; min-height:0; writing-mode:vertical-rl;
+  display:flex; justify-content:center; align-items:center;   /* centered both ways on the spine */
+  font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+}
+.cn-spine-title > span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-height:100%; }
 .cn-spine.has-img {                                         /* the cover art wraps onto the spine, like real manga */
   background:
     linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.12) 22%,transparent 45%,transparent 62%,rgba(0,0,0,.6)),
-    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.05) 30%,rgba(0,0,0,.05) 70%,rgba(0,0,0,.45)),
+    linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.15) 30%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.5)),
     var(--img) var(--strip) 50%/auto 112% no-repeat,
     var(--c);
 }
-.cn-spine.has-img .cn-spine-title {                         /* title printed on a dark block so it reads over the art */
-  flex:0 1 auto; padding:.45rem .12rem; background:rgba(8,8,8,.62);
-  box-shadow:0 0 0 1px rgba(255,255,255,.06);
-}
-.cn-spine-title {
-  flex:1; min-height:0; writing-mode:vertical-rl;
-  font-size:.7rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+.cn-spine.has-img .cn-spine-title {                         /* solid title panel across the full spine, art above and below */
+  flex:0 1 auto; align-self:stretch; padding:.4rem 0;
+  color:#fff; text-shadow:0 1px 0 #000;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%,transparent 65%,rgba(0,0,0,.4)),var(--band);
+  border-top:1px solid var(--accent); border-bottom:1px solid var(--accent);
 }
 .cn-spine-score { flex:none; font-size:.6rem; font-weight:600; padding:0 .2rem; background:rgba(0,0,0,.45); }
 .cn-side {                                                  /* front cover, on the book's left side */
