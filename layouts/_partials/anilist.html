@@ -3,7 +3,7 @@
        listed in `show`, and downloads + resizes each cover so it's served from this site.
        If AniList can't be reached the build does NOT fail: it warns and uses data/manga_fallback.yaml (no covers).
        Returns: dict "items" (slice of entries) "favs" (favorite ids, in order) "live" (true = fresh from AniList). */ -}}
-{{- $cfg := site.Data.manga }}
+{{- $cfg := hugo.Data.manga }}
 {{- $show := $cfg.show | default (slice "CURRENT" "REPEATING" "COMPLETED" "PAUSED") }}
 {{- $titles := $cfg.titles | default dict }}
 {{- $takes := $cfg.takes | default dict }}
@@ -58,7 +58,7 @@
 
 {{- /* 3. AniList down: saved copy */ -}}
 {{- if not $items }}
-  {{- range site.Data.manga_fallback }}
+  {{- range hugo.Data.manga_fallback }}
     {{- $id := string .id }}
     {{- if in $show .status }}
       {{- $items = $items | append (dict
