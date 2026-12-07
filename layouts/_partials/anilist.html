@@ -1,0 +1,73 @@
+{{- /* Manga list for the personal corner (/corner/). Settings: data/manga.yaml.
+       At build time this asks AniList's public GraphQL API for the user's manga list, keeps the statuses
+       listed in `show`, and downloads + resizes each cover so it's served from this site.
+       If AniList can't be reached the build does NOT fail: it warns and uses data/manga_fallback.yaml (no covers).
+       Returns: dict "items" (slice of entries) "favs" (favorite ids, in order) "live" (true = fresh from AniList). */ -}}
+{{- $cfg := site.Data.manga }}
+{{- $show := $cfg.show | default (slice "CURRENT" "REPEATING" "COMPLETED" "PAUSED") }}
+{{- $titles := $cfg.titles | default dict }}
+{{- $takes := $cfg.takes | default dict }}
+{{- $favs := slice }}
+{{- range $cfg.favorites }}{{ $favs = $favs | append (string .) }}{{ end }}
+
+{{- /* 1. fetch the list */ -}}
+{{- $raw := slice }}
+{{- $q := `query ($u: String) { MediaListCollection(userName: $u, type: MANGA) { lists { entries {
+  status score(format: POINT_10_DECIMAL) progress progressVolumes
+  media { id siteUrl volumes chapters title { english romaji } coverImage { extraLarge color } } } } } }` }}
+{{- $opts := dict
+      "method" "post"
+      "body" (dict "query" $q "variables" (dict "u" $cfg.anilist) | jsonify)
+      "headers" (dict "Content-Type" "application/json" "Accept" "application/json") }}
+{{- with try (resources.GetRemote "https://graphql.anilist.co" $opts) }}
+  {{- with .Err }}
+    {{- warnf "corner: AniList unreachable, using data/manga_fallback.yaml (%s)" . }}
+  {{- else with .Value }}
+    {{- $json := transform.Unmarshal . }}
+    {{- with $json.data }}{{ with .MediaListCollection }}
+      {{- range .lists }}{{ range .entries }}{{ $raw = $raw | append . }}{{ end }}{{ end }}
+    {{- end }}{{ end }}
+    {{- if not $raw }}{{ warnf "corner: AniList returned no entries for %q, using fallback" $cfg.anilist }}{{ end }}
+  {{- end }}
+{{- end }}
+
+{{- /* 2. normalize: one entry per manga (custom lists can repeat one), covers downloaded + resized */ -}}
+{{- $items := slice }}
+{{- $seen := dict }}
+{{- range $raw }}
+  {{- $m := .media }}
+  {{- $id := string $m.id }}
+  {{- if and (in $show .status) (not (index $seen $id)) }}
+    {{- $seen = merge $seen (dict $id true) }}
+    {{- $cover := "" }}
+    {{- with $m.coverImage.extraLarge }}
+      {{- with try (resources.GetRemote .) }}
+        {{- with .Value }}
+          {{- if eq .MediaType.MainType "image" }}{{ $cover = (.Resize "360x jpg q82").RelPermalink }}{{ end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- $title := index $titles $id | default $m.title.english | default $m.title.romaji }}
+    {{- $items = $items | append (dict
+          "id" $id "title" $title "status" .status "score" (.score | default 0)
+          "chapters" (.progress | default 0) "volsRead" (.progressVolumes | default 0) "vols" ($m.volumes | default 0)
+          "color" ($m.coverImage.color | default "") "cover" $cover "url" $m.siteUrl
+          "take" (index $takes $id | default "")) }}
+  {{- end }}
+{{- end }}
+
+{{- /* 3. AniList down: saved copy */ -}}
+{{- if not $items }}
+  {{- range site.Data.manga_fallback }}
+    {{- $id := string .id }}
+    {{- if in $show .status }}
+      {{- $items = $items | append (dict
+            "id" $id "title" .title "status" .status "score" (.score | default 0)
+            "chapters" (.chapters | default 0) "volsRead" (.volsRead | default 0) "vols" 0
+            "color" "" "cover" "" "url" (printf "https://anilist.co/manga/%s" $id)
+            "take" (index $takes $id | default "")) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- return (dict "items" $items "favs" $favs "live" (gt (len $raw) 0)) }}

@@ -156,6 +156,10 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     name = "cves"
     url = "/cves/"
     weight = 5
+  [[menus.main]]
+    name = "corner"
+    url = "/corner/"
+    weight = 6
 
 # ---- rendering settings (leave these alone unless you know why) ------------
 [markup]

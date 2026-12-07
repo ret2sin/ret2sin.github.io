@@ -1,0 +1,37 @@
+# Backup copy of the AniList list (Dec 2026), used ONLY if AniList can't be reached during a build,
+# so a deploy never fails because AniList is down. No covers in this mode (placeholder art instead).
+# You don't need to keep this updated; the live list always wins when AniList is up.
+- { id: 107237, title: Blue Period,          status: CURRENT,   score: 9.7 }
+- { id: 169355, title: Kagurabachi,          status: CURRENT,   score: 9.5 }
+- { id: 106130, title: Blue Lock,            status: COMPLETED, score: 10 }
+- { id: 31706,  title: Steel Ball Run,       status: COMPLETED, score: 10,  chapters: 95,  volsRead: 24 }
+- { id: 39982,  title: Usogui,               status: COMPLETED, score: 10,  chapters: 539, volsRead: 49 }
+- { id: 37375,  title: The Climber,          status: COMPLETED, score: 9.9, chapters: 170, volsRead: 17 }
+- { id: 30642,  title: Vinland Saga,         status: COMPLETED, score: 9.9, chapters: 220, volsRead: 29 }
+- { id: 30002,  title: Berserk,              status: COMPLETED, score: 9.8 }
+- { id: 30149,  title: BLAME!,               status: COMPLETED, score: 9.7, chapters: 66,  volsRead: 10 }
+- { id: 85611,  title: Tokyo Ghoul:re,       status: COMPLETED, score: 9.5, chapters: 181, volsRead: 16 }
+- { id: 63327,  title: Tokyo Ghoul,          status: COMPLETED, score: 9.3, chapters: 144, volsRead: 14 }
+- { id: 125828, title: Sakamoto Days,        status: COMPLETED, score: 9.2 }
+- { id: 126693, title: Choujin X,            status: COMPLETED, score: 9.1 }
+- { id: 140475, title: Kaoru Hana,           status: COMPLETED, score: 9 }
+- { id: 101517, title: Jujutsu Kaisen,       status: COMPLETED, score: 8.8, chapters: 272, volsRead: 30 }
+- { id: 98416,  title: Dr. Stone,            status: COMPLETED, score: 8.7, chapters: 236, volsRead: 27 }
+- { id: 144946, title: Gachiakuta,           status: COMPLETED, score: 8.5 }
+- { id: 30013,  title: One Piece,            status: COMPLETED, score: 8.5 }
+- { id: 53390,  title: Attack on Titan,      status: COMPLETED, score: 8.5, chapters: 141, volsRead: 34 }
+- { id: 180752, title: Madan no Ichi,        status: COMPLETED, score: 8.4 }
+- { id: 30021,  title: Death Note,           status: COMPLETED, score: 8.2, chapters: 108, volsRead: 12 }
+- { id: 86310,  title: Fire Force,           status: COMPLETED, score: 8.2, chapters: 305, volsRead: 34 }
+- { id: 86099,  title: Wind Breaker,         status: COMPLETED, score: 8.2, chapters: 554 }
+- { id: 86123,  title: Black Clover,         status: COMPLETED, score: 8.1 }
+- { id: 85486,  title: My Hero Academia,     status: COMPLETED, score: 8.1, chapters: 432, volsRead: 42 }
+- { id: 33009,  title: Stone Ocean,          status: COMPLETED, score: 8.1, chapters: 158, volsRead: 17 }
+- { id: 74347,  title: One-Punch Man,        status: COMPLETED, score: 8 }
+- { id: 30908,  title: Soul Eater,           status: COMPLETED, score: 8,   chapters: 117, volsRead: 25 }
+- { id: 107098, title: Record of Ragnarok,   status: COMPLETED, score: 7.9 }
+- { id: 105778, title: Chainsaw Man,         status: COMPLETED, score: 7.5, chapters: 97,  volsRead: 11 }
+- { id: 168984, title: Phantom Busters,      status: COMPLETED, score: 7.5 }
+- { id: 102988, title: Tokyo Revengers,      status: COMPLETED, score: 7.5, chapters: 279, volsRead: 31 }
+- { id: 30656,  title: Vagabond,             status: PAUSED,    score: 9.7 }
+- { id: 46765,  title: Kingdom,              status: PAUSED,    score: 0 }

@@ -1,0 +1,45 @@
+{{- /* Personal corner: 3D manga shelf. List from AniList (layouts/_partials/anilist.html), settings in data/manga.yaml.
+       Shelves, covers and the details panel are drawn by assets/js/corner-shelf.js. */ -}}
+{{ define "main" }}
+  {{- $d := partialCached "anilist.html" "corner" }}
+  <section class="document">
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="document-body">{{ . }}</div>
+    {{- end }}
+
+    <div class="corner-wrap">
+      <div class="corner" data-corner data-manga="{{ $d | jsonify }}">
+        <section class="links-window corner-shelf" data-shelf aria-label="Manga shelf">
+          <div class="window-titlebar">
+            <span class="window-title">shelf</span>
+            <span class="corner-meta" data-shelf-meta></span>
+          </div>
+          <div class="window-content corner-shelf-body">
+            <div class="corner-chips" data-chips role="group" aria-label="Filter by status"></div>
+            <div class="corner-scene" data-scene>
+              <noscript>
+                <ul class="corner-noscript">
+                  {{- range $d.items }}
+                  <li><a href="{{ .url }}">{{ .title }}</a>{{ with .score }} · {{ . }}/10{{ end }}</li>
+                  {{- end }}
+                </ul>
+              </noscript>
+            </div>
+          </div>
+        </section>
+
+        <aside class="links-window corner-detail" aria-label="Manga details">
+          <div class="window-titlebar">
+            <span class="window-title">details</span>
+            <span class="corner-meta" data-detail-meta></span>
+          </div>
+          <div class="window-content corner-detail-body" data-detail aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+
+    {{- $js := resources.Get "js/corner-shelf.js" | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  </section>
+{{ end }}
