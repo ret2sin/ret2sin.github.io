@@ -111,7 +111,7 @@
       (i.cover ? `;--img:url("${i.cover}");--strip:${15 + (hash(i.id) % 70)}%` : "");   // which slice of the cover shows
     b.setAttribute("aria-label", `${i.title}, ${label(i.status)}${i.score ? `, ${i.score} out of 10` : ""}`);
     b.innerHTML =
-      `<span class="cn-face cn-spine${i.cover ? " has-img" : ""}"><span class="cn-spine-band"></span><span class="cn-spine-title">${esc(i.title)}</span>` +
+      `<span class="cn-face cn-spine${i.cover ? " has-img" : ""}"><span class="cn-spine-band"></span><span class="cn-spine-title"><span>${esc(i.title)}</span></span>` +
       `<span class="cn-spine-score">${i.score ? i.score : "–"}</span></span>` +
       `<span class="cn-face cn-side">${cover(i, "cn-side-art")}</span>` +
       `<span class="cn-face cn-top"></span>` +
