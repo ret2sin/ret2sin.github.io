@@ -1,0 +1,30 @@
+# ============================================================================
+#  PERSONAL CORNER — manga shelf (/corner/)
+#  Your list itself comes from AniList on every build (layouts/_partials/anilist.html).
+#  Score / status changes on AniList show up on the next deploy (daily, or on any push).
+#  Ids are the number in a manga's AniList URL: anilist.co/manga/106130/Blue-Lock → 106130
+# ============================================================================
+
+anilist: l1ghtzzz                 # AniList username
+
+# Face-out on the "on display" shelf, in this order.
+favorites:
+  - 169355                        # Kagurabachi
+  - 39982                         # Usogui
+  - 106130                        # Blue Lock
+  - 31706                         # Steel Ball Run
+  - 37375                         # The Climber (Kokou no Hito)
+
+# Which AniList statuses go on the shelves (CURRENT = reading, REPEATING = re-reading).
+show: [CURRENT, REPEATING, COMPLETED, PAUSED]
+
+# Shorter names where AniList's title is too long for a spine. Key = AniList id (quoted).
+titles:
+  "31706": Steel Ball Run
+  "33009": Stone Ocean
+  "37375": The Climber
+  "140475": Kaoru Hana
+
+# Your one-line take, shown in the details panel. Key = AniList id (quoted). Optional.
+takes:
+  # "106130": "your take on blue lock here"
