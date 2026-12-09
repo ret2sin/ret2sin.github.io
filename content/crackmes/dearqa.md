@@ -9,6 +9,8 @@ minutes: 30
 arch: "x86-64"
 format: "ELF"
 time: "~30 min"
+vuln: ["Stack overflow"]
+technique: ["ret2win"]
 ---
 
 **Goal:** a 64-bit stack buffer overflow — overwrite the saved return address to jump into a hidden `vuln()` that spawns a shell (`ret2win`).

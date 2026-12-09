@@ -11,6 +11,7 @@ arch: "x86"
 format: "PE (Windows)"
 time: "1 h"
 status: "wip"
+technique: ["Keygen"]
 ---
 
 **Goal:** write a keygen that produces a valid registration code for any username.

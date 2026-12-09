@@ -10,6 +10,8 @@ format: "ELF"
 time: "20 min"
 minutes: 20
 tags: ["ret2win", "stack overflow", "no ghidra"]
+vuln: ["Stack overflow"]
+technique: ["ret2win"]
 ---
 
 **Goal:** ret2win again, but this time I wanted to do it without Ghidra.

@@ -10,6 +10,8 @@ format: "ELF"
 time: "6 min"
 minutes: 6
 tags: ["ret2win", "stack overflow"]
+vuln: ["Stack overflow"]
+technique: ["ret2win"]
 ---
 
 **Goal:** the most classic ret2win there is. Overflow the buffer and return into `win()`.
