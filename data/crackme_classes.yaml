@@ -1,0 +1,15 @@
+# Broad classes for the crackmes filter dropdown (layouts/cards.html), in display order.
+# Each writeup lists 1-2 of these in its front matter:  class: ["Buffer overflow"]
+# Keep this list short. Specifics (ret2win, tcache, ...) go in `tags`, not here.
+# A class used in a writeup but missing here still works; it shows under "other".
+pwn:
+  - Buffer overflow       # stack or heap overflow into something useful
+  - Heap                  # allocator internals / heap exploitation
+  - Leaks & ASLR          # info leaks, PIE/ASLR bypass, out-of-bounds reads
+  - Format string
+  - ROP
+rev:
+  - Logic reversing       # rebuild the check: keygens, constraints, validation tricks
+  - Encoding & crypto     # XOR, custom encodings, hashes
+  - Strings & patching    # hardcoded secrets, flipping checks in a debugger
+  - Anti-debug & packing

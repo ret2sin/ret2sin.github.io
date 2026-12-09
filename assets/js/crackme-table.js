@@ -8,7 +8,7 @@
   const empty = root.querySelector("[data-empty]");
   const hideWip = root.querySelector("[data-hide-wip]");
   let cat = "all";                                              // active category filter
-  const labelSel = root.querySelector("[data-label-filter]");   // vuln / technique dropdown (absent if no labels)
+  const labelSel = root.querySelector("[data-label-filter]");   // class dropdown (absent if no page has a class)
   let label = "";                                               // active label filter, "" = any
 
   // fill the little counts next to each category chip
@@ -22,7 +22,7 @@
     rows.forEach(r => {
       const okCat = cat === "all" || r.dataset.cat === cat;     // category match
       const okWip = !hideWip.checked || r.dataset.wip === "0";  // hide unsolved when asked
-      const okLbl = !label || (r.dataset.labels || "").includes(`|${label}|`);   // vuln / technique match
+      const okLbl = !label || (r.dataset.labels || "").includes(`|${label}|`);   // class match
       const show = okCat && okWip && okLbl;
       r.hidden = !show;
       if (show) shown++;
@@ -53,7 +53,7 @@
 
   hideWip.addEventListener("change", applyFilter);
 
-  // vuln / technique dropdown + clickable label tags in the rows
+  // class dropdown + clickable class tags in the rows
   function setLabel(v) {
     if (!labelSel) return;
     label = labelSel.querySelector(`option[value="${CSS.escape(v)}"]`) ? v : "";   // ignore unknown labels

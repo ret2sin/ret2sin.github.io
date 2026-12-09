@@ -19,24 +19,25 @@
           <button type="button" class="chip" data-filter="pwn">pwn <span class="chip-n" data-count="pwn"></span></button>
           <button type="button" class="chip" data-filter="rev">rev <span class="chip-n" data-count="rev"></span></button>
         </div>
-        {{- /* vulnerability / technique dropdown, built from the `vuln` and `technique` front matter of every page here */}}
-        {{- $allV := slice }}{{ $allT := slice }}
-        {{- range $pages }}
-          {{- range .Params.vuln }}{{ $allV = $allV | append . }}{{ end }}
-          {{- range .Params.technique }}{{ $allT = $allT | append . }}{{ end }}
-        {{- end }}
-        {{- if or $allV $allT }}
+        {{- /* class dropdown: the broad classes in data/crackme_classes.yaml that some page here uses, grouped pwn/rev */}}
+        {{- $groups := hugo.Data.crackme_classes }}
+        {{- $used := slice }}
+        {{- range $pages }}{{ range .Params.class }}{{ $used = $used | append . }}{{ end }}{{ end }}
+        {{- if $used }}
+        {{- $known := slice }}{{ range $groups }}{{ $known = $known | append . }}{{ end }}
+        {{- $other := slice }}{{ range uniq $used }}{{ if not (in $known .) }}{{ $other = $other | append . }}{{ end }}{{ end }}
         <label class="ledger-vuln">
-          <span class="sr-only">Filter by vulnerability or technique</span>
+          <span class="sr-only">Filter by class</span>
           <select data-label-filter>
-            <option value="">any vuln / technique</option>
-            {{- range slice (dict "name" "vulnerability" "all" $allV) (dict "name" "technique" "all" $allT) }}
-            {{- if .all }}
-            <optgroup label="{{ .name }}">
-              {{- $all := .all }}
-              {{- range sort (uniq $all) }}
-              {{- $lbl := . }}{{ $n := 0 }}{{ range $all }}{{ if eq . $lbl }}{{ $n = add $n 1 }}{{ end }}{{ end }}
-              <option value="{{ urlize $lbl }}">{{ $lbl }} ({{ $n }})</option>
+            <option value="">any class</option>
+            {{- range slice (dict "name" "pwn" "list" $groups.pwn) (dict "name" "rev" "list" $groups.rev) (dict "name" "other" "list" $other) }}
+            {{- $g := .name }}
+            {{- $opts := slice }}{{ range .list }}{{ if in $used . }}{{ $opts = $opts | append . }}{{ end }}{{ end }}
+            {{- with $opts }}
+            <optgroup label="{{ $g }}">
+              {{- range . }}
+              {{- $c := . }}{{ $n := 0 }}{{ range $used }}{{ if eq . $c }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+              <option value="{{ anchorize $c }}">{{ $c }} ({{ $n }})</option>
               {{- end }}
             </optgroup>
             {{- end }}
@@ -71,13 +72,15 @@
               data-platform="{{ lower .Params.platform }}"
               data-diff="{{ $diffRank }}"
               data-time="{{ .Params.minutes | default 0 }}"
-              data-labels="|{{ range .Params.vuln }}{{ urlize . }}|{{ end }}{{ range .Params.technique }}{{ urlize . }}|{{ end }}">
+              data-labels="|{{ range .Params.class }}{{ anchorize . }}|{{ end }}">
             <td class="c-date">{{ .Date.Format "2006-01-02" }}</td>
             <td class="c-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if $wip }} <span class="crackme-wip">unsolved</span>{{ end }}
-              {{- if or .Params.vuln .Params.technique }}
+              {{- with .Params.class }}
               <span class="ledger-labels">
-                {{- range .Params.vuln }}<button type="button" class="lbl lbl-vuln" data-pick-label="{{ urlize . }}" title="vulnerability: show all {{ . }}">{{ . }}</button>{{ end }}
-                {{- range .Params.technique }}<button type="button" class="lbl lbl-tech" data-pick-label="{{ urlize . }}" title="technique: show all {{ . }}">{{ . }}</button>{{ end }}
+                {{- range . }}
+                {{- $grp := cond (in $groups.pwn .) "pwn" (cond (in $groups.rev .) "rev" "other") }}
+                <button type="button" class="lbl lbl-{{ $grp }}" data-pick-label="{{ anchorize . }}" title="show all {{ . }}">{{ . }}</button>
+                {{- end }}
               </span>
               {{- end }}</td>
             <td class="c-platform">{{ .Params.platform }}</td>

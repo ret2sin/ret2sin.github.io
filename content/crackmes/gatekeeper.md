@@ -10,7 +10,7 @@ format: "ELF"
 time: "6 min"
 minutes: 6
 tags: ["input validation", "hex", "cyberchef"]
-technique: ["Input validation"]
+class: ["Logic reversing"]
 ---
 
 **Goal:** pass the numeric-code check so `reveal_flag()` runs.
