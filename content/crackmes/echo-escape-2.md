@@ -10,8 +10,7 @@ format: "ELF"
 time: "1 h"
 minutes: 60
 tags: ["ret2win", "stack overflow", "fgets", "sendline"]
-vuln: ["Stack overflow"]
-technique: ["ret2win"]
+class: ["Buffer overflow"]
 ---
 
 **Goal:** another ret2win. This one cost me an hour over one detail.

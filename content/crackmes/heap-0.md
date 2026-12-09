@@ -10,7 +10,7 @@ format: "ELF"
 time: "1 h"
 minutes: 60
 tags: ["heap", "overflow", "scanf"]
-vuln: ["Heap overflow"]
+class: ["Buffer overflow", "Heap"]
 ---
 
 **Goal:** a heap "overflow" that's really just a buffer overflow living on the heap instead of the stack. No free lists, no chunk metadata, no tcache.

@@ -10,7 +10,7 @@ format: "ELF"
 time: "20 min"
 minutes: 20
 tags: ["PIE", "aslr", "address leak"]
-technique: ["PIE bypass"]
+class: ["Leaks & ASLR"]
 ---
 
 **Goal:** from the title, a PIE (position-independent executable) problem. It hands you the address of `main` and lets you jump anywhere, so compute the address of `win()`.
