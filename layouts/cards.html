@@ -19,6 +19,31 @@
           <button type="button" class="chip" data-filter="pwn">pwn <span class="chip-n" data-count="pwn"></span></button>
           <button type="button" class="chip" data-filter="rev">rev <span class="chip-n" data-count="rev"></span></button>
         </div>
+        {{- /* vulnerability / technique dropdown, built from the `vuln` and `technique` front matter of every page here */}}
+        {{- $allV := slice }}{{ $allT := slice }}
+        {{- range $pages }}
+          {{- range .Params.vuln }}{{ $allV = $allV | append . }}{{ end }}
+          {{- range .Params.technique }}{{ $allT = $allT | append . }}{{ end }}
+        {{- end }}
+        {{- if or $allV $allT }}
+        <label class="ledger-vuln">
+          <span class="sr-only">Filter by vulnerability or technique</span>
+          <select data-label-filter>
+            <option value="">any vuln / technique</option>
+            {{- range slice (dict "name" "vulnerability" "all" $allV) (dict "name" "technique" "all" $allT) }}
+            {{- if .all }}
+            <optgroup label="{{ .name }}">
+              {{- $all := .all }}
+              {{- range sort (uniq $all) }}
+              {{- $lbl := . }}{{ $n := 0 }}{{ range $all }}{{ if eq . $lbl }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+              <option value="{{ urlize $lbl }}">{{ $lbl }} ({{ $n }})</option>
+              {{- end }}
+            </optgroup>
+            {{- end }}
+            {{- end }}
+          </select>
+        </label>
+        {{- end }}
         <label class="ledger-wip"><input type="checkbox" data-hide-wip> solved only</label>
       </div>
 
@@ -45,9 +70,16 @@
               data-title="{{ lower .Title }}"
               data-platform="{{ lower .Params.platform }}"
               data-diff="{{ $diffRank }}"
-              data-time="{{ .Params.minutes | default 0 }}">
+              data-time="{{ .Params.minutes | default 0 }}"
+              data-labels="|{{ range .Params.vuln }}{{ urlize . }}|{{ end }}{{ range .Params.technique }}{{ urlize . }}|{{ end }}">
             <td class="c-date">{{ .Date.Format "2006-01-02" }}</td>
-            <td class="c-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if $wip }} <span class="crackme-wip">unsolved</span>{{ end }}</td>
+            <td class="c-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if $wip }} <span class="crackme-wip">unsolved</span>{{ end }}
+              {{- if or .Params.vuln .Params.technique }}
+              <span class="ledger-labels">
+                {{- range .Params.vuln }}<button type="button" class="lbl lbl-vuln" data-pick-label="{{ urlize . }}" title="vulnerability: show all {{ . }}">{{ . }}</button>{{ end }}
+                {{- range .Params.technique }}<button type="button" class="lbl lbl-tech" data-pick-label="{{ urlize . }}" title="technique: show all {{ . }}">{{ . }}</button>{{ end }}
+              </span>
+              {{- end }}</td>
             <td class="c-platform">{{ .Params.platform }}</td>
             <td class="c-diff">{{ with .Params.difficulty }}<span class="diff diff-{{ $d }}">{{ . }}</span>{{ else }}<span class="nil">—</span>{{ end }}</td>
             <td class="c-cat"><span class="cat-tag cat-{{ .Params.category | default "rev" }}">{{ .Params.category | default "rev" }}</span></td>

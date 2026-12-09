@@ -10,6 +10,7 @@ format: "text"
 time: "20 min"
 minutes: 20
 tags: ["encoding", "unicode", "bit packing"]
+technique: ["Encoding reversal"]
 ---
 
 **Goal:** a reverse-engineering challenge with no binary. You get the encoder and an encoded file, and have to undo it.

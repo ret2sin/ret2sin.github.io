@@ -10,6 +10,8 @@ format: "ELF"
 time: "1 h"
 minutes: 60
 tags: ["xor", "djb2 hash", "oob read"]
+vuln: ["Out-of-bounds read"]
+technique: ["XOR decoding"]
 ---
 
 **Goal:** enter the right hash to get the program to print `flag.txt`.

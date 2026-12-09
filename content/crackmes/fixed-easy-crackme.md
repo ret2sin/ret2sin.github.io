@@ -10,6 +10,7 @@ points: 1
 arch: "x86-64"
 format: "PE (Windows)"
 time: "6 min"
+technique: ["Hardcoded secret"]
 ---
 
 **Goal:** find the password.

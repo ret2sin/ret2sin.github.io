@@ -10,6 +10,7 @@ format: "ELF"
 time: "20 min"
 minutes: 20
 tags: ["bitwise", "constraint solving"]
+technique: ["Constraint solving"]
 ---
 
 **Goal:** find the password the binary accepts.

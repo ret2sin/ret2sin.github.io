@@ -10,6 +10,7 @@ points: 5
 arch: "x86-64"
 format: "ELF"
 time: "20 min"
+technique: ["Debugger patching"]
 ---
 
 **Goal:** get the binary to print its flag.

@@ -18,6 +18,13 @@
         {{- with .Params.time }}<span>solved in {{ . }}</span>{{ end }}
         {{- if eq .Params.status "wip" }}<span class="crackme-wip">unsolved</span>{{ end }}
       </div>
+      {{- if or .Params.vuln .Params.technique }}
+      {{- $list := .CurrentSection.RelPermalink }}
+      <div class="crackme-labels">
+        {{- range .Params.vuln }}<a class="lbl lbl-vuln" href="{{ $list }}?label={{ urlize . }}" title="all {{ . }} challenges">{{ . }}</a>{{ end }}
+        {{- range .Params.technique }}<a class="lbl lbl-tech" href="{{ $list }}?label={{ urlize . }}" title="all {{ . }} challenges">{{ . }}</a>{{ end }}
+      </div>
+      {{- end }}
       {{- end }}
       {{- end }}
     </header>

@@ -10,6 +10,7 @@ format: "ELF"
 time: "20 min"
 minutes: 20
 tags: ["heap", "tcache", "glibc"]
+technique: ["Heap internals"]
 ---
 
 **Goal:** a heap challenge (called "heapedit"). You get the start address and have to point at the right chunk. One of my first heap rooms.
