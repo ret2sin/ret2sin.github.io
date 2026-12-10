@@ -4,18 +4,15 @@ date: 2026-12-05
 platform: "picoCTF"
 category: "rev"
 difficulty: "Medium"
-status: "wip"
 arch: "x86-64"
 format: "ELF"
-time: "20 min"
-minutes: 20
-tags: ["bitwise", "constraint solving"]
+time: "1 h"
+minutes: 60
+tags: ["bitwise", "brute force"]
 class: ["Logic reversing"]
 ---
 
-**Goal:** find the password the binary accepts.
-
-**Status:** in progress. I've mapped the check but haven't recovered the password yet.
+**Goal:** recover the password the binary accepts by rebuilding its bit-by-bit check.
 
 ## Recon
 
@@ -33,6 +30,14 @@ The `check()` function. The input has to be `0x1b` (27) characters, and it tests
 
 ![check()](/img/crackmes/perplexed/check.png)
 
-## Where I'm at
+## Brute force
 
-The loop walks 8 bits of each byte and compares against the constant table. Next step is to turn those constants back into the password byte by byte (either solve it by hand or feed the constraints to z3).
+The length is fixed at `0x1b` and the check stores the successful comparisons, so each bit can be brute-forced against the constant table one at a time:
+
+![brute-force script](/img/crackmes/perplexed/bruteforce.png)
+
+The script runs off the bytes hardcoded in Ghidra and prints binary, which decodes to the flag:
+
+```
+academy{0n3_bi7_4t_#_####}
+```
