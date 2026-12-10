@@ -1,6 +1,7 @@
 ---
 title: "Echo Valley"
 date: 2026-12-08
+platform: "picoCTF"
 category: "pwn"
 difficulty: "Medium"
 points: 50
