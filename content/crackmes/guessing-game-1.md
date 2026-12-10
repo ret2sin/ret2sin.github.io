@@ -1,6 +1,7 @@
 ---
 title: "Guessing Game 1"
 date: 2026-12-10
+platform: "picoCTF"
 category: "pwn"
 difficulty: "Hard"
 points: 50
