@@ -2,9 +2,9 @@
 # so a deploy never fails because AniList is down. No covers in this mode (placeholder art instead).
 # You don't need to keep this updated; the live list always wins when AniList is up.
 - { id: 107237, title: Blue Period,          status: CURRENT,   score: 9.7 }
-- { id: 169355, title: Kagurabachi,          status: CURRENT,   score: 9.5 }
-- { id: 106130, title: Blue Lock,            status: COMPLETED, score: 10 }
-- { id: 31706,  title: Steel Ball Run,       status: COMPLETED, score: 10,  chapters: 95,  volsRead: 24 }
+- { id: 169355, title: Kagurabachi,          status: CURRENT,   score: 9.3 }
+- { id: 106130, title: Blue Lock,            status: COMPLETED, score: 9.6 }
+- { id: 31706,  title: Steel Ball Run,       status: COMPLETED, score: 9.7, chapters: 95,  volsRead: 24 }
 - { id: 39982,  title: Usogui,               status: COMPLETED, score: 10,  chapters: 539, volsRead: 49 }
 - { id: 37375,  title: The Climber,          status: COMPLETED, score: 9.9, chapters: 170, volsRead: 17 }
 - { id: 30642,  title: Vinland Saga,         status: COMPLETED, score: 9.9, chapters: 220, volsRead: 29 }
