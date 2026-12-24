@@ -42,7 +42,7 @@
   {{ partial "comments.html" . }}
   {{- end }}
 
-  {{- if in (slice "posts" "crackmes" "writeups") .Section }}
+  {{- if in (slice "posts" "crackmes") .Section }}
   {{ partial "document-nav.html" . }}
   {{- end }}
 {{ end }}

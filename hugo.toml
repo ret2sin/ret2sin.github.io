@@ -11,7 +11,7 @@ enableRobotsTXT = true                    # generates /robots.txt
 disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the original has none)
 
 [params]
-  description = "sin's blog contains vulnerability research notes, crackmes, and CTF writeups."  # search-engine blurb
+  description = "sin's blog contains vulnerability research notes and crackmes."  # search-engine blurb
   # One of these is picked at random on every page load (grey line under the brand).
   quotes = [
     "I won't get satisfied until I'm the best in the world.",
@@ -148,10 +148,6 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
     name = "crackmes"
     url = "/crackmes/"
     weight = 3
-  [[menus.main]]
-    name = "writeups"
-    url = "/writeups/"
-    weight = 4
   [[menus.main]]
     name = "cves"
     url = "/cves/"
