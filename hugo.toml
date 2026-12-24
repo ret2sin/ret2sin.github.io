@@ -133,17 +133,13 @@ disableKinds = ["taxonomy", "term"]       # no /tags/ or /categories/ pages (the
       name = "x / twitter"
       url = "https://x.com/ret2sin"
 
-# ---- top navigation (home/ posts/ crackmes/ ...) ----------------------------
+# ---- top navigation (posts/ crackmes/ cves/ ...) ----------------------------
 # Delete a block to remove a tab; `weight` sets the order.
 [menus]
   [[menus.main]]
-    name = "home"
+    name = "posts"                        # the home page is the post list; full archive: /posts/
     url = "/"
     weight = 1
-  [[menus.main]]
-    name = "posts"
-    url = "/posts/"
-    weight = 2
   [[menus.main]]
     name = "crackmes"
     url = "/crackmes/"
