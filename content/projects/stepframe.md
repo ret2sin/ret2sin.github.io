@@ -1,13 +1,11 @@
 ---
-title: "Projects"
+title: "stepframe"
 date: 2026-12-27
-url: /projects/
-description: "Tools I've built."
+summary: "see what C and Python do to memory"
+description: "A free and open source visualiser that shows what every line of C or Python does to memory."
 showMeta: false
 comments: false
 ---
-
-## Stepframe
 
 See what every line of C or Python does to memory. Paste a program, run it, and step forwards and backwards while the stack, heap and pointers are drawn beside the code.
 

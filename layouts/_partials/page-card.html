@@ -2,8 +2,10 @@
   <header class="page-card-header">
     <p class="page-card-date">
       <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- if ne .Section "projects" }}
       <span aria-hidden="true"> - </span>
       <span>{{ .Params.readingTime | default .ReadingTime }} min</span>
+      {{- end }}
     </p>
     <span class="page-card-main">
       <a class="page-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Params.pinned }}<span class="page-card-pin" title="pinned">pinned</span>{{ end }}

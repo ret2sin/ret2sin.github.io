@@ -7,7 +7,7 @@ description: "Why I built Stepframe, a free and open source visualiser that show
 
 ## Code visualiser
 
-A code visualiser executes your code and shows the state of memory. It is particularly good for exploring pointers – and the most popular is called [Python Tutor](https://pythontutor.com). It is free to use and has helped many (including me).
+A code visualiser executes your code and shows the state of memory. It is particularly good for exploring pointers – and the most popular is called [Python Tutor](https://pythontutor.com). It is free to use and has helped many (including me). Yet, oftentimes when dealing with big arrays, or any complicated code, the website fails to perform well and quite literally breaks to the point where it is unusable, so I had to do something about it, and I made Stepframe.
 
 ## For well-behaved programs
 
